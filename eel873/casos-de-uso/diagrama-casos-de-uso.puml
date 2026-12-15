@@ -1,0 +1,151 @@
+@startuml diagrama-casos-de-uso
+' EEL873 — Engenharia de Software · 2026/2 · Prof. Geraldo Xexéo · Grupo P
+' Diagrama de Casos de Uso do UFRJway — escopo do MVP (spec/04-product-spec.md §3, "Must have").
+'
+' Notação UML 2.5, como no deck 33 (slides 5, 6-7, 10, 15-16, 21, 25, 31):
+'   ator = boneco (pessoa) ou retângulo com <<actor>> (outro sistema, deck 33 slides 6-7);
+'   caso de uso = elipse; fronteira do sistema = retângulo com o nome do sistema;
+'   associação ator-caso de uso = linha simples, sem seta;
+'   generalização de atores = linha cheia com triângulo vazado no "pai" (deck 33 slides 15-16);
+'   <<include>> = tracejada, do caso base para o caso incluído (deck 33 slide 21);
+'   <<extend>>  = tracejada, da extensão para o caso base, no ponto de extensão (deck 33 slide 25).
+' Convenção do deck 33 slide 18: atores com objetivos à esquerda, atores com responsabilidades à direita.
+' Nível no nome (deck 33 slide 48): sem sufixo = objetivo do usuário; "-" = subfunção.
+'
+' Este arquivo é a fonte do modelo. A figura entregue (diagrama-casos-de-uso.svg/.png) é desenhada
+' a partir DELE por desenhar-diagrama.py, que só fixa as posições (layout manual). Renderizar este
+' arquivo com PlantUML gera o mesmo modelo com layout automático (mais cruzamentos de linhas).
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam UsecaseBackgroundColor #EAF2FB
+skinparam UsecaseBorderColor #1F4E79
+
+title Diagrama de Casos de Uso — UFRJway (MVP)
+
+' ---------------- Atores com objetivos (esquerda) ----------------
+actor "Membro da\ncomunidade UFRJ" as Membro
+actor "Passageiro" as Passageiro
+actor "Motorista" as Motorista
+actor "Administrador" as Admin
+
+' Generalização de atores: Passageiro e Motorista fazem tudo o que o Membro faz.
+Passageiro --|> Membro
+Motorista --|> Membro
+
+' ---------------- Atores com responsabilidades (direita) ----------------
+actor "Contato de\nconfiança" as Contato
+actor "Serviço de e-mail" as Email <<actor>>
+actor "Serviço de mapas" as Mapas <<actor>>
+actor "Serviço de\nnotificações" as Push <<actor>>
+
+rectangle "UFRJway" {
+  ' Conta e acesso / Perfil e verificação / Privacidade
+  usecase "UC-01 Entrar com e-mail da UFRJ" as UC01
+  usecase "UC-02 Manter perfil" as UC02
+  usecase "UC-03 Excluir conta" as UC03
+  usecase "UC-04 Cadastrar-se como motorista" as UC04
+  usecase "UC-05 Verificar documentos de motorista" as UC05
+
+  ' Oferecer carona
+  usecase "UC-06 Oferecer carona" as UC06
+  usecase "UC-07 Cancelar carona oferecida" as UC07
+  usecase "UC-08 Responder pedido de vaga" as UC08
+
+  ' Buscar e pedir carona / Trajetos salvos e lista de espera
+  usecase "UC-09 Solicitar vaga em carona" as UC09
+  usecase "UC-10 Cancelar pedido de vaga" as UC10
+  usecase "UC-11 Manter trajetos salvos" as UC11
+
+  ' Dia da carona / Segurança
+  usecase "UC-12 Conversar no chat da carona" as UC12
+  usecase UC13 as "UC-13 Realizar carona
+--
+pontos de extensão:
+acompanhamento (passos 2 a 11)
+compartilhamento (passos 2 a 11)
+emergência (passos 2 a 11)"
+  usecase "UC-14 Acompanhar carona ao vivo" as UC14
+  usecase "UC-15 Compartilhar viagem" as UC15
+  usecase "UC-16 Acionar SOS" as UC16
+
+  ' Rateio e pagamento / Avaliações / Segurança
+  usecase "UC-17 Pagar contribuição via Pix" as UC17
+  usecase "UC-18 Apoiar o UFRJway" as UC18
+  usecase "UC-19 Avaliar participante" as UC19
+  usecase "UC-20 Denunciar pessoa" as UC20
+  usecase "UC-21 Bloquear pessoa" as UC21
+
+  ' Administração
+  usecase "UC-22 Tratar denúncia" as UC22
+  usecase "UC-23 Manter pontos de encontro" as UC23
+  usecase "UC-24 Consultar métricas do serviço" as UC24
+
+  ' Subfunção (nível "-")
+  usecase "UC-25 Calcular contribuição-" as UC25
+}
+
+' ---------------- Associações: Membro (herdadas por Passageiro e Motorista) ----------------
+Membro -- UC01
+Membro -- UC02
+Membro -- UC03
+Membro -- UC12
+Membro -- UC15
+Membro -- UC16
+Membro -- UC18
+Membro -- UC19
+Membro -- UC20
+Membro -- UC21
+
+' ---------------- Passageiro ----------------
+Passageiro -- UC09
+Passageiro -- UC10
+Passageiro -- UC11
+Passageiro -- UC13
+Passageiro -- UC14
+Passageiro -- UC17
+
+' ---------------- Motorista ----------------
+Motorista -- UC04
+Motorista -- UC06
+Motorista -- UC07
+Motorista -- UC08
+Motorista -- UC13
+Motorista -- UC14
+Motorista -- UC17
+
+' ---------------- Administrador ----------------
+Admin -- UC05
+Admin -- UC22
+Admin -- UC23
+Admin -- UC24
+
+' ---------------- Atores externos ----------------
+UC01 -- Email
+UC06 -- Mapas
+UC09 -- Mapas
+UC14 -- Mapas
+UC05 -- Push
+UC06 -- Push
+UC07 -- Push
+UC08 -- Push
+UC09 -- Push
+UC10 -- Push
+UC12 -- Push
+UC13 -- Push
+UC17 -- Push
+UC21 -- Push
+UC14 -- Contato
+UC15 -- Contato
+UC16 -- Contato
+
+' ---------------- <<include>> e <<extend>> ----------------
+UC06 ..> UC25 : <<include>>
+UC17 ..> UC25 : <<include>>
+UC14 ..> UC13 : <<extend>>\n(acompanhamento)
+UC15 ..> UC13 : <<extend>>\n(compartilhamento)
+UC16 ..> UC13 : <<extend>>\n(emergência)
+
+@enduml

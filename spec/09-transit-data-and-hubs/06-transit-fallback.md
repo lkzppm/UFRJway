@@ -1,0 +1,7 @@
+> Spec › [09 — Transit Data, Hubs and Zones](../09-transit-data-and-hubs.md) › §6
+
+## 6. Transit fallback feature (v1.1)
+
+At the hub screen and in empty search states show: next BRT departures from Terminal Fundão (live GPS + GTFS), next internal/Intercampi departure (curated), and the 1–3 municipal lines toward the passenger's zone with their scheduled headway from GTFS. Always label times as "previsto" and link to Moovit/Google Maps for full trip planning.
+
+> **Coordinates status (2026-11-13):** hub and campus coordinates ship in `supabase/migrations/20261113200001_reference_data_osm_tolls_fuel.sql` (supersedes `20260907000001`, whose UPDATEs ran before `seed.sql` on `db reset` and matched no rows). Values are OpenStreetMap centroids from Nominatim `/lookup`, one OSM object per point (ids inline and in `research/tech-and-transit-data.md` §1.6), flagged `location_verified = false`; rows verified on site are never overwritten. 20 of 24 hubs and 4 of 5 campuses have coordinates; CT Bloco H (only a footway in OSM) comes from a point supplied by the project owner (`20261113200002`, still `location_verified = false`). NULL until captured on site: Bandejão Central (four RUs on Fundão, OSM nodes don't say which is "Central"), Praia Vermelha main gate (gate not mapped), both Duque de Caxias hubs and the Caxias campus (campus not in OSM; no railway station named "Santa Cruz da Serra" exists in OSM, the nearest SuperVia stations are Saracuruna, Morabi and Imbariê, so that hub's name needs checking on site).

@@ -1,0 +1,102 @@
+> Research › [Market & Product Research — UFRJ-only Carpooling App](../market-and-competitors.md) › Sources (cited from every section of the report)
+
+## Sources
+
+- [S1] Uber Seu Preço launch: https://www.uber.com/pt-BR/newsroom/viagens-pelo-uber-seu-preco-ja-estao-disponiveis
+- [S2] Uber 2026 fare table (third-party, market averages): https://www.calculauto.com.br/blog/quanto-custa-viagem-uber-brasil-2026
+- [S3] 99 app store listing / features: https://apps.apple.com/br/app/99-corridas-food-pay/id553663691
+- [S4] SP denies Uber mototaxi (Jul 2026): https://www.band.com.br/noticias/prefeitura-de-sp-nega-pedido-da-uber-para-operar-mototaxi-na-capital-202607152329
+- [S5] inDrive taxis in Rio: https://www.techtudo.com.br/noticias/2024/11/taxi-esta-caro-indrive-agora-permite-negociar-preco-com-motoristas-edapps.ghtml
+- [S6] inDrive Comfort (Dec 2025): https://www.emsf-lisboa.pt/news.php?news=PRNE_PRNLatAm_Portuguese/202512171100PR_NEWS_LATAM____PT49766.xml&ling=3
+- [S7] inDrive Rio / driver requirements: https://indrive.com/pt-br/rio-de-janeiro and https://indrive.com/pt-br/driver
+- [S8] Uber Moto 2 years in Rio (Jan 2025): https://www.uber.com/br/pt-br/newsroom/uber-moto-completa-2-anos-na-cidade-do-rio-de-janeiro-com-mais-de-3-milhoes-de-usuarios/
+- [S9] Uber Moto Rio city page (avg R$13 / 13 min): https://www.uber.com/br/pt-br/r/cities/taxi/moto-taxi/rio-de-janeiro-rj-br
+- [S10] Third-party estimator Copacabana–Ilha do Governador: http://uberestimativa.com/route/57q
+- [S11] Uber safety check-up update: https://www.uber.com/br/pt-br/newsroom/checagem-seguranca-facilitar-recursos-audio-padroes-parceiros/
+- [S12] U-Código expansion: https://www.uber.com/br/pt-br/newsroom/uber-expande-u-codigo-para-motoristas-parceiros/
+- [S13] Uber audio recording: https://www.uber.com/br/pt-br/newsroom/uber-lanca-ferramenta-de-gravacao-de-audio/
+- [S14] Uber rider verification badge (Aug 2025): https://www.uber.com/br/pt-br/newsroom/uber-lanca-novo-processo-de-checagem-de-usuarios-veja-como-conseguir-o-selo-de-verificacao/
+- [S15] Uber Mulher pilot (Oct 2025): https://www.otempo.com.br/autotempo/2025/10/29/uber-testa-filtro-de-motorista-mulher-em-7-cidades-no-brasil
+- [S16] Uber Mulher hours/13 capitals (Mar 2026): https://www.em.com.br/gerais/2026/03/7375099-uber-passageiras-podem-escolher-motorista-mulher-mas-horario-e-limitado.html
+- [S17] Uber Mulher nationwide (Tecnoblog): https://tecnoblog.net/noticias/uber-mulher-agora-esta-disponivel-em-todo-o-brasil/
+- [S18] 99 safety center: https://99app.com/seguranca/
+- [S19] 99 safety features overview: https://olhardigital.com.br/2024/11/21/seguranca/quais-sao-todos-os-recursos-de-seguranca-disponiveis-no-app-de-corrida-99/
+- [S20] 99 automatic audio + message filter (Aug 2026): https://www.otempo.com.br/tecnologia-e-games/2026/8/3/99-lanca-gravacao-automatica-de-audio-e-filtro-contra-mensagens-ofensivas
+- [S21] inDrive safety pact: https://indrive.com/pt-br/safety
+- [S22] inDrive safety features nationwide: https://www.prnewswire.com/br/comunicados-para-a-imprensa/indrive-aprimora-e-disponibiliza-recursos-de-seguranca-em-seu-aplicativo-para-todo-o-brasil-302310179.html
+- [S23] Uber driver rules 2026 (TechTudo): https://www.techtudo.com.br/guia/2025/10/como-ser-uber-veja-regras-atualizadas-para-trabalhar-no-app-em-2026-edapps.ghtml
+- [S24] Driver documents (CNH EAR, background check): https://vidademotorista.com.br/documentacao-motorista
+- [S25] Uber driver support / in-person centers: https://www.uber.com/br/pt-br/blog/suporte-uber-motorista/
+- [S26] Uber for campuses (Brazil B2B): https://www.uber.com/br/pt-br/transit/higher-education
+- [S27] Uber One for Students: https://www.restaurantdive.com/news/uber-one-student-discount-uber-eats-lists/716075/
+- [S30] Caronaê ENEDS paper (Rocha, Meyer, Balassiano, Balassiano): https://anais.eneds.org.br/index.php/eneds/article/download/419/379/722
+- [S31] UFRJ Transporte Integrado: https://prefeitura.ufrj.br/servicos/transporte-integrado/
+- [S32] UFRJ intercampi lines: https://prefeitura.ufrj.br/servicos/transporte-integrado/linhas-intercampi/
+- [S33] "Ufrj Caronas" Facebook page: https://www.facebook.com/ufrjcaronas/
+- [S34] Niterói–Fundão paid rides essay: https://tremdasonze.substack.com/p/desconhecido-ntimo-relatos-sobre-a-carona-niter-i-fund-o
+- [S35] UFRJ institutional email creation: https://suporte.tic.ufrj.br/kb/faq.php?id=44
+- [S36] UFRJ email service card: https://cartadeservicos.ufrj.br/servico/32
+- [S37] BlaBlaCar Brasil 2025 numbers (Mobile Time, Feb 2026): https://www.mobiletime.com.br/noticias/23/02/2026/blablacar-20-milhoes/
+- [S38] BlaBlaCar Brazil as key market (Bloomberg Línea): https://www.bloomberglinea.com.br/tech/blablacar-faz-do-brasil-seu-principal-mercado-e-preve-expansao-em-latam-diz-ceo/
+- [S39] BlaBlaCar "Quanto cobrar": https://www.blablacar.com.br/carpool/drivers/quanto-cobrar
+- [S40] BlaBlaCar "Quanto custa": https://www.blablacar.com.br/carpool/passengers/quanto-custa
+- [S41] BlaBlaCar payment methods: https://www.blablacar.com.br/carpool/how-to/pagar
+- [S42] BlaBlaCar verified profile badge: https://newsroom.blablacar.com.br/noticias/blablacar-disponibiliza-selo-de-perfil-verificado-para-promover-mais-seguranca-para-os-usuarios
+- [S43] BlaBlaCar "Só Para Mulheres" help: https://support.blablacar.com/s/article/Como-ofere%C3%A7o-uma-carona-S%C3%B3-Para-Mulheres-1729197038972?language=pt_BR
+- [S44] BlaBlaCar cancel/refund: https://www.blablacar.com.br/carpool/how-to/cancelar-carona and https://www.blablacar.com.br/carpool/how-to/reembolso-carona
+- [S45] BlaBlaCar Daily (students): https://www.blablacardaily.com/etudiants
+- [S46] Bynd profile (Draft): https://www.projetodraft.com/app-de-caronas-corporativas-o-bynd-reduz-o-numero-de-carros-nas-ruas-e-aproxima-colegas-de-trabalho/
+- [S47] Bynd funding/metrics (Exame): https://exame.com/pme/startup-que-ja-mediou-150-mil-caronas-corporativas-capta-aporte-milionario/
+- [S48] Deskbee acquires Bynd (Sept 2025): https://startupi.com.br/deskbee-aquisicao-bynd/ and https://www.infrafm.com.br/Textos/0/24244/Deskbee-adquire-Bynd-e-incorpora-carona-corporativa-a-gestao-de-escritorios
+- [S49] Waze Carpool Brazil pricing/mechanics (TechTudo 2018): https://www.techtudo.com.br/noticias/2018/11/como-funciona-o-waze-carpool-saiba-o-que-e-o-app-preco-e-recursos.ghtml
+- [S50] Waze Carpool Brazil launch (InfoMoney): https://www.infomoney.com.br/minhas-financas/carros/noticia/7579504/waze-carpool-aplicativo-de-caronas-compartilhadas-chega-para-todo-o-brasil
+- [S51] Waze Carpool referral/first ride (Tecnoblog guide): https://tecnoblog.net/guias/aplicativos-de-carona/
+- [S52] Waze Carpool 2M rides year one: https://itforum.com.br/waze-carpool-um-ano-de-existencia-no-brasil-com-resultados-surpreendentes/amp/ and https://interfaces.news/numeros-enormes-2-milhoes-de-caronas-no-waze-carpool/
+- [S53] Waze Carpool shutdown (TechCrunch): https://techcrunch.com/2022/08/26/googles-waze-shutting-down-its-carpool-service/
+- [S54] Waze Carpool shutdown (Engadget): https://www.engadget.com/waze-shuts-down-carpool-app-174825025.html
+- [S55] Caronaê launch (eCycle): https://www.ecycle.com.br/caronae-universitarios-lancam-aplicativo-para-compartilhamento-de-caronas/
+- [S56] Caronaê launch (Agência Brasil): https://agenciabrasil.ebc.com.br/pesquisa-e-inovacao/noticia/2016-04/universitarios-lancam-aplicativo-para-compartilhamento-de
+- [S57] Caronaê site: https://caronae.org/
+- [S58] Caronaê FAQ: https://caronae.org/faq.html
+- [S59] Caronaê GitHub org: https://github.com/caronae
+- [S60] Caronaê at Parque Tecnológico UFRJ (relaunch, budget): https://parque.ufrj.br/programas_especiais/caronae/
+- [S61] UFSC / UniCaronas / USP search results incl. Caronas-UFSC group: https://www.facebook.com/groups/216944131770572/
+- [S62] Unicamp apps (Zaznu, UniCaronas), 2014: https://novomomento.com.br/carona-para-unicamp-ganha-app/
+- [S63] Daily Ride (USP alumni, 2015): https://www5.usp.br/comunidade-usp/ex-alunos-da-usp-criam-aplicativo-de-carona-para-universitarios/
+- [S64] Wepool (Draft, 2018): https://www.projetodraft.com/o-wepool-facilita-a-vida-de-universitarios-paulistas-que-precisam-de-carona/
+- [S65] UFPR Carona Solidária paper: https://revistas.ufpr.br/extensao/article/download/35664/22002
+- [S66] RideUFF (UFF TCC): https://app.uff.br/riuff/handle/1/10982
+- [S67] Wunder Carpool Brasil (Instagram farewell to Rio): https://www.instagram.com/p/Bw99byrnrBr/
+- [S68] Wunder Mobility story (pivot to B2B): https://www.wundermobility.com/our-story
+- [S69] Feevale 2025 adoption study: https://periodicos.feevale.br/seer/index.php/revistagestaoedesenvolvimento/article/view/4150/3497
+- [S70] Carona solidária & knowledge sharing (trust in virtual communities): https://www.researchgate.net/publication/317353176_Contribuicoes_da_carona_solidaria_no_processo_de_compartilhamento_do_conhecimento
+- [S71] Buser at STF (Apr 2026): https://diariodotransporte.com.br/2026/04/23/stf-suspende-novamente-julgamento-que-ia-decidir-sobre-legalidade-do-modelo-como-a-buser/
+- [S72] Buser Paraná decision (Jul 2026): https://conjur.com.br/2026-jul-20/nunes-marques-libera-operacao-da-buser-no-parana-ate-julgamento-pelo-plenario-do-stf-2/
+- [S73] Zimride (Wikipedia): https://en.wikipedia.org/wiki/Zimride
+- [S74] Zimride→Lyft history (TechCrunch): https://techcrunch.com/2014/08/29/6000-words-about-a-pink-mustache/
+- [S75] Zimride closes public business (Skift): https://skift.com/2015/01/28/enterprises-ride-sharing-service-zimride-closes-part-of-its-business/
+- [S76] Scoop 2020 collapse and pivot (Inc.): https://www.inc.com/ali-donaldson/this-startup-laid-off-85-of-its-team-and-pivoted-hard-to-survive.html
+- [S77] Scoop enterprise page: https://www.scoopcommute.com/solutions/for-employers
+- [S78] Stanford Research Park Scoop launch (Aug 2025): https://srp.med.stanford.edu/carpool-matching-launch
+- [S79] Hitch profile (Dallas Innovates): https://dallasinnovates.com/meet-the-young-dallasite-behind-hitch-who-wants-to-fulfill-the-long-forgotten-promise-of-intercity-travel/
+- [S80] Hitch UT Austin page: https://www.hitch.com/schools/ut-austin
+- [S81] Liftshare Edinburgh: https://transport.ed.ac.uk/driving/liftshare
+- [S82] Liftshare Coventry community: https://liftshare.com/uk/community/coventry-uni-group
+- [S83] Karos Campus: https://www.karos.fr/etudiants
+- [S84] Montpellier × BlaBlaCar Daily: https://www.univ-montp3.fr/fr/node/196477
+- [S85] Toulon × BlaBlaCar Daily: https://www.univ-tln.fr/spip.php?page=imprimer&id_article=4186
+- [S86] BlaBlaCar Daily student ambassadors: https://terredemplois.carcassonne-agglo.fr/articles/2024-06-27/etudiant-devenez-ambassadeur-de-blablacar-daily_667d611913d65679f864461c
+- [S87] BlaBlaCar Daily referral/bonus (ClubParrain): https://clubparrain.com/auto-moto-transport/blablacardaily/
+- [S88] Mobicoop cooperative: https://pro.mobicoop.fr/cooperative/
+- [S89] UC Berkeley carpool program: https://pt.berkeley.edu/carpool
+- [S90] Berkeley $1 Waze Carpool: https://pt.berkeley.edu/MayMadness
+- [S91] Stanford Commute Club (Streetsblog): https://usa.streetsblog.org/2013/04/17/transport-u-stanford-turns-green-commuting-into-greenbacks
+- [S92] Stanford magazine "Step Off the Gas": https://stanfordmag.org/contents/step-off-the-gas
+- [S93] HN "Why do carpool apps always fail?": https://news.ycombinator.com/item?id=31329476
+- [S94] WhatsApp deep links (AppsFlyer): https://www.appsflyer.com/blog/deep-linking/whatsapp-deep-link/
+- [S95] wa.me prefilled message guide: https://whatsform.com/blog/whatsapp-link-pre-filled-message/
+- [S96] ANP Rio gasoline Feb 2026 (Brasil 61): https://brasil61.com/n/preco-da-gasolina-e-diesel-no-rio-de-janeiro-rj-veja-os-valores-medios-bras2615836
+- [S97] ANP Rio gasoline Jul 2026: https://www.combustiveis-anp.com.br/estado/rj
+- [S98] EMTU student charter rules (SP): https://www.emtu.sp.gov.br/emtu/redes-de-transporte/fretamento/fretamento-de-estudantes.fss
+- [S99] Pave Commute university playbook: https://pavecommute.app/what-makes-a-successful-university-carpooling-program/
+- Additional: Uber Moto safety features (Diário do Rio): https://diariodorio.com/uber-moto-chega-a-3-milhoes-de-usuarios-no-rio-plataforma-lanca-ferramenta-para-previnir-acidentes/ ; 99 Wikipedia: https://en.wikipedia.org/wiki/99_(app) ; Waze Carpool shutdown (9to5Google): https://9to5google.com/2022/08/25/waze-carpool-shut-down/ ; Caronaê (Exame): https://exame.com/tecnologia/universitarios-lancam-aplicativo-para-compartilhar-caronas/ ; Caronaê at IM/UFRJ: http://www.im.ufrj.br/index.php/pt/extensao/projetos-e-parcerias/820-caronae ; Karos/Klaxit/Daily comparison: https://guichetcartegrise.com/blog/quelles-plateformes-de-covoiturage-choisir ; Klaxit at La Rochelle: https://www.univ-larochelle.fr/actualites/klaxit-pour-faire-du-covoiturage-entre-votre-domicile-et-luniversite/ ; Pave "why carpool apps fail": https://pavecommute.app/why-traditional-carpooling-apps-struggle-with-daily-commutes/ ; Trust in carpooling/MaaS (ScienceDirect): https://www.sciencedirect.com/science/article/pii/S2214367X24000954

@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- The UFRJway mascot as a 3D vehicle (the logo's helmet on wheels, crest on top), for the live map.
+     Rendered by build-live-mascot.mjs in headless Chromium; window.renderFrame(pitch, yaw) returns a PNG data URL. -->
+<html><head><meta charset="utf-8">
+<script type="importmap">{ "imports": { "three": "/three/three.module.js", "three/addons/": "/three/addons/" } }</script>
+<style>html,body{margin:0;background:transparent}</style></head>
+<body><script type="module">
+import * as THREE from 'three';
+
+const NAVY = '#003366', NAVY_DEEP = '#00224A', GOLD = '#F2B705', TIRE = '#0B1F3A', WHITE = '#FFFFFF', LINER = '#E6ECF4';
+// The logo's symbol (docs/brand/source/build_svgs.py) in its own coordinates: y down, the helmet facing +x, the dome
+// a half circle (centre 565,530, radius 220) over straight sides down to the neck line at y 750. The crest is a
+// crescent from a point above the brow, over the dome and down behind the neck, standing on the holder clear of the
+// dome; thin ribs fanning out from RIB_CENTRE cut it into feathers. Segments: a start point, then lines (x, y) and
+// cubic curves (x1, y1, x2, y2, x, y); the first CREST_OUTER segments are its outer edge, ending at the tail's point.
+const CREST = [[850, 112], [760, 42, 620, 20, 500, 40], [330, 70, 200, 200, 170, 380], [150, 520, 160, 720, 236, 880],
+  [250, 800, 290, 740, 300, 660], [308, 600, 312, 560, 322, 520], [345, 430, 410, 340, 520, 282], [600, 270],
+  [690, 240, 780, 180, 850, 112]];
+const CREST_OUTER = 3;
+const HOLDER = [[516, 322], [530, 262], [600, 250], [612, 322]];
+const RIB_CENTRE = [560, 335], RIB_COUNT = 13, RIB_FROM = 52, RIB_TO = 226;
+// Wider than the logo's 0.75° so the ribs survive the rounded edges and the sprite's size; they stop SPINE short of
+// the crest's inner edge, so the feathers hold together on the holder.
+const RIB_HALF = 1.2, SPINE = 14;
+
+const mat = (color, rough = 0.45, metal = 0.05) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+const outline = (mesh, color, grow) => {
+  const o = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color, side: THREE.BackSide }));
+  o.position.copy(mesh.position); o.rotation.copy(mesh.rotation); o.scale.copy(mesh.scale).multiplyScalar(grow);
+  return o;
+};
+
+function mascot() {
+  const g = new THREE.Group();
+  // Helmet: a shell (outer surface, inner liner and the rim between them) shaped like the logo's helmet,
+  // straight sides under a round crown, front towards -Z, with the face opening cut through it.
+  const SX = 0.9, SZ = 1.12, BASE = 0.42, HC = 0.92, HD = 1.02, TH = 0.07;
+  const NT = 360, NC = 64, ND = 56;                       // segments around, up the sides, over the crown
+  const NS = NC + ND;
+  // s = 0..NS from the bottom edge to the top; returns [radius, height] of the outer (inset 0) or inner surface.
+  const profile = (s, inset) => {
+    if (s <= NC) {
+      const t = s / NC;
+      return [(1 + 0.07 * (1 - t) ** 2) - inset, BASE + HC * t];
+    }
+    const phi = ((s - NC) / ND) * (Math.PI / 2);
+    return [(1 - inset) * Math.cos(phi), BASE + HC + (HD - inset) * Math.sin(phi)];
+  };
+  const point = (i, s, inset) => {
+    const th = (i / NT) * Math.PI * 2, [r, y] = profile(s, inset);
+    return [Math.sin(th) * r * SX, y, -Math.cos(th) * r * SZ];
+  };
+  // The opening as a signed distance (negative inside): one Corinthian T, the eyes either side of the nose
+  // guard running into the gap between the cheek guards. th in degrees from the front.
+  const D2R = Math.PI / 180;
+  const EYE_C = 30, EYE_W = 33, EYE_Y = BASE + 0.95 * HC, EYE_H = 0.27;
+  const NOSE_TIP = EYE_Y - 0.17, NOSE_TOP = EYE_Y + 0.26;
+  const field = (thDeg, y) => {
+    const a = Math.abs(thDeg);
+    // Eyes: round by the nose (a superellipse); the outer half is two arcs meeting in a point, which rises a little.
+    const u = (a - EYE_C) / EYE_W, cu = Math.max(-1, Math.min(1, u));
+    const yc = EYE_Y + 0.06 * cu;
+    const LX = EYE_W * D2R, ARC = (LX * LX + EYE_H * EYE_H) / (2 * EYE_H);
+    const hh = (cu < 0 ? EYE_H * Math.pow(1 - Math.pow(-cu, 2.3), 1 / 2.3) : Math.sqrt(ARC * ARC - (cu * LX) ** 2) - (ARC - EYE_H)) * (1 - 0.1 * (cu + 1) / 2);
+    const eye = Math.max((Math.abs(u) - 1) * EYE_W * D2R, Math.abs(y - yc) - hh);
+    // The gap between the cheek guards, from the bottom edge up into the eyes, a little wider at the bottom.
+    const w = 9 + 4 * Math.max(0, (EYE_Y - y) / (EYE_Y - BASE));
+    const gap = Math.max((a - w) * D2R, y - EYE_Y);
+    // Nose guard: hangs from the brow and ends in a point inside the opening.
+    const nw = 7.5 * Math.max(0, Math.min(1, (y - NOSE_TIP) / (NOSE_TOP - NOSE_TIP)));
+    const nose = Math.max((a - nw) * D2R, NOSE_TIP - y);
+    return Math.max(Math.min(eye, gap), -nose);
+  };
+  const wrapDeg = (i) => { let th = (i / NT) * 360 % 360; if (th > 180) th -= 360; return th; };
+  const fAt = (i, s) => field(wrapDeg(i), profile(s, 0)[1]);
+  const cellOpen = (i, s) => fAt(((i % NT) + NT) % NT + 0.5, s + 0.5) < 0;
+  // Vertices on the edge of the opening slide onto its contour, so the cut is smooth instead of following the grid.
+  const grid = [];
+  for (let s = 0; s <= NS; s++) for (let i = 0; i <= NT; i++) {
+    let at = [i, s];
+    const cells = [[i - 1, s - 1], [i, s - 1], [i - 1, s], [i, s]].filter(([, cs]) => cs >= 0 && cs < NS);
+    const opens = cells.map(([ci, cs]) => cellOpen(ci, cs));
+    if (opens.some(Boolean) && opens.some((o) => !o)) {
+      const f0 = fAt(i, s);
+      let best = 1;
+      for (const [di, ds] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (s + ds < 0 || s + ds > NS) continue;
+        const f1 = fAt(i + di, s + ds);
+        if (Math.sign(f1) === Math.sign(f0)) continue;
+        const t = f0 / (f0 - f1);
+        if (t < best) { best = t; at = [i + di * Math.min(t, 0.49), s + ds * Math.min(t, 0.49)]; }
+      }
+    }
+    grid.push(at);
+  }
+  const at = (i, s) => grid[s * (NT + 1) + i];
+  const surface = (inset) => {
+    const pos = [], idx = [];
+    for (let s = 0; s <= NS; s++) for (let i = 0; i <= NT; i++) pos.push(...point(...at(i, s), inset));
+    const v = (i, s) => s * (NT + 1) + i;
+    for (let s = 0; s < NS; s++) for (let i = 0; i < NT; i++) {
+      if (cellOpen(i, s)) continue;
+      idx.push(v(i, s), v(i + 1, s), v(i + 1, s + 1), v(i, s), v(i + 1, s + 1), v(i, s + 1));
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx); geo.computeVertexNormals();
+    return geo;
+  };
+  // Rim: a band between the outer and inner surface along every edge of the opening and the bottom edge.
+  const rimPos = [];
+  const band = (a, b) => {                               // a, b: grid corners of a boundary edge
+    const pa = at(...a), pb = at(...b);
+    const o1 = point(...pa, 0), o2 = point(...pb, 0), i1 = point(...pa, TH), i2 = point(...pb, TH);
+    rimPos.push(...o1, ...o2, ...i2, ...o1, ...i2, ...i1);
+  };
+  for (let s = 0; s < NS; s++) for (let i = 0; i < NT; i++) {
+    if (cellOpen(i, s)) continue;
+    if (s === 0 || cellOpen(i, s - 1)) band([i, s], [i + 1, s]);
+    if (s + 1 < NS && cellOpen(i, s + 1)) band([i, s + 1], [i + 1, s + 1]);
+    if (cellOpen(i - 1, s)) band([i, s], [i, s + 1]);
+    if (cellOpen(i + 1, s)) band([i + 1, s], [i + 1, s + 1]);
+  }
+  const rimGeo = new THREE.BufferGeometry();
+  rimGeo.setAttribute('position', new THREE.Float32BufferAttribute(rimPos, 3)); rimGeo.computeVertexNormals();
+  const shell = (geo, m) => { m.side = THREE.DoubleSide; return new THREE.Mesh(geo, m); };
+  window.liner = mat(LINER, 0.7);
+  g.add(shell(surface(0), mat(NAVY, 0.32, 0.12)), shell(surface(TH), window.liner), shell(rimGeo, mat(NAVY_DEEP, 0.5)));
+  // The underside, closed just above the bottom edge so the opening shows the liner and not the road.
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), mat(NAVY_DEEP, 0.8));
+  floor.rotation.x = -Math.PI / 2; floor.scale.set(SX * 1.0, SZ * 1.0, 1); floor.position.y = BASE + 0.02;
+  g.add(floor);
+
+  // Crest holder and crest, from the logo (CREST, HOLDER): the logo's dome lands on the crown and its neck line on the
+  // bottom edge, so the crest stands off the helmet as it does in the logo; the tail's point is eased up off the road.
+  const J = BASE + HC;
+  const toHelmet = ([x, y]) => [(x - 565) * (SZ / 220), y <= 530 ? J + (530 - y) * (HD / 220) : J - (y - 530) * (HC / 220)];
+  const SEG = 48;
+  const pts = [CREST[0]];
+  for (const seg of CREST.slice(1)) {
+    const [px, py] = pts[pts.length - 1];
+    if (seg.length === 2) { pts.push(seg); continue; }
+    const [x1, y1, x2, y2, x3, y3] = seg;
+    for (let k = 1; k <= SEG; k++) {
+      const t = k / SEG, m = 1 - t;
+      pts.push([m * m * m * px + 3 * m * m * t * x1 + 3 * m * t * t * x2 + t * t * t * x3, m * m * m * py + 3 * m * m * t * y1 + 3 * m * t * t * y2 + t * t * t * y3]);
+    }
+  }
+  pts.pop();                                              // the last point is the first again
+  const tail = CREST_OUTER * SEG;                         // index of the tail's point
+  const angleOf = ([x, y]) => { const a = Math.atan2(RIB_CENTRE[1] - y, x - RIB_CENTRE[0]) / D2R; return a < -90 ? a + 360 : a; };
+  const polar = (deg, r) => [RIB_CENTRE[0] + Math.cos(deg * D2R) * r, RIB_CENTRE[1] - Math.sin(deg * D2R) * r];
+  // Where the ray from RIB_CENTRE at deg enters and leaves the crest (every rib's ray crosses it once).
+  const span = (deg) => {
+    const dx = Math.cos(deg * D2R), dy = -Math.sin(deg * D2R), rs = [];
+    for (let i = 0; i < pts.length; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length], ex = x2 - x1, ey = y2 - y1, den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const ox = x1 - RIB_CENTRE[0], oy = y1 - RIB_CENTRE[1], r = (ox * ey - oy * ex) / den, s = (ox * dy - oy * dx) / den;
+      if (r > 0 && s >= 0 && s < 1) rs.push(r);
+    }
+    return [Math.min(...rs), Math.max(...rs)];
+  };
+  // Walk the outer edge, cutting a notch for each rib down to the spine, then come back along the inner edge.
+  const ribs = Array.from({ length: RIB_COUNT }, (_, i) => RIB_FROM + (i * (RIB_TO - RIB_FROM)) / (RIB_COUNT - 1));
+  const crest = [];
+  let rib = 0;
+  for (let i = 0; i <= tail; i++) {
+    const a = angleOf(pts[i]);
+    if (rib < ribs.length && a >= ribs[rib] - RIB_HALF) {
+      for (const [deg, down] of [[ribs[rib] - RIB_HALF, true], [ribs[rib] + RIB_HALF, false]]) {
+        const [r0, r1] = span(deg), floor = polar(deg, r0 + Math.min(SPINE, (r1 - r0) / 2));
+        crest.push(...(down ? [polar(deg, r1), floor] : [floor, polar(deg, r1)]));
+      }
+      rib++;
+    }
+    if (rib > 0 && a <= ribs[rib - 1] + RIB_HALF) continue;
+    crest.push(pts[i]);
+  }
+  crest.push(...pts.slice(tail + 1));
+  const placed = crest.map(toHelmet);
+  const low = Math.min(...placed.map(([, v]) => v)), EASE_FROM = 0.5, ROAD_GAP = 0.06;
+  if (low < ROAD_GAP) {
+    const c = (EASE_FROM - low) / (EASE_FROM - ROAD_GAP);
+    for (const p of placed) if (p[1] < EASE_FROM) {
+      const t = (p[1] - low) / (EASE_FROM - low);
+      p[1] = ROAD_GAP + (EASE_FROM - ROAD_GAP) * ((2 - c) * t + (c - 1) * t * t);
+    }
+  }
+  // Both stand in the middle plane: shape u = forward (-Z), v = up, extruded across X.
+  const fin = (points, depth, bevel, material) => {
+    const s = new THREE.Shape(points.map(([u, v]) => new THREE.Vector2(u, v)));
+    const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.7, bevelOffset: -bevel * 0.7, bevelSegments: 3 });
+    geo.translate(0, 0, -depth / 2);
+    const m = new THREE.Mesh(geo, material);
+    m.rotation.y = Math.PI / 2;
+    return m;
+  };
+  g.add(fin(HOLDER.map(toHelmet), 0.26, 0.04, mat(NAVY_DEEP, 0.4)), fin(placed, 0.22, 0.035, mat(GOLD, 0.5)));
+
+  // Wheels: navy tyres with the logo's white ring and navy hub.
+  const tyre = new THREE.CylinderGeometry(0.28, 0.28, 0.24, 40);
+  const ring = new THREE.CylinderGeometry(0.16, 0.16, 0.26, 40);
+  const hub = new THREE.CylinderGeometry(0.07, 0.07, 0.28, 24);
+  for (const x of [-0.98, 0.98]) for (const z of [-0.7, 0.72]) {
+    const w = new THREE.Group();
+    w.add(new THREE.Mesh(tyre, mat(TIRE, 0.85)), new THREE.Mesh(ring, mat(WHITE, 0.35)), new THREE.Mesh(hub, mat(NAVY, 0.4)));
+    w.rotation.z = Math.PI / 2; w.position.set(x, 0.28, z);
+    g.add(w);
+  }
+  return g;
+}
+
+function shadowPlane() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const grad = x.createRadialGradient(64, 64, 8, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(0,20,45,0.55)'); grad.addColorStop(0.6, 'rgba(0,20,45,0.22)'); grad.addColorStop(1, 'rgba(0,20,45,0)');
+  x.fillStyle = grad; x.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 3.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.005;
+  return m;
+}
+
+// Sprite size in pixels (@3x) and the half width it frames, in model units: room for the crest above the helmet,
+// with the road point under the car in the middle.
+const OUT = 300, SS = 3, HALF = 3.75;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(OUT * SS, OUT * SS); renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const body = new THREE.Group(); body.add(shadowPlane(), mascot()); scene.add(body);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 9, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.8); rim.position.set(3, 4, -7); scene.add(rim);
+const camera = new THREE.OrthographicCamera(-HALF, HALF, HALF, -HALF, 0.1, 100);
+const small = document.createElement('canvas'); small.width = small.height = OUT;
+const sctx = small.getContext('2d'); sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = 'high';
+
+/** pitch: the map camera's pitch (0 = straight down); yaw: the mascot's heading relative to the camera, clockwise. */
+window.renderFrame = (pitchDeg, yawDeg) => {
+  const p = (pitchDeg * Math.PI) / 180, D = 30;
+  camera.position.set(0, D * Math.cos(p), D * Math.sin(p));
+  camera.up.set(0, 0, -1);
+  camera.lookAt(0, 0, 0);
+  body.rotation.y = (-yawDeg * Math.PI) / 180;
+  renderer.render(scene, camera);
+  sctx.clearRect(0, 0, OUT, OUT);
+  sctx.drawImage(renderer.domElement, 0, 0, OUT, OUT);
+  return small.toDataURL('image/png');
+};
+window.ready = true;
+
+// ?inspect: an orbit view of the model plus the sprites at their on-map size, to review the model by hand.
+// Serve this file at / with three's build at /three/ and three/examples/jsm at /three/addons/.
+if (new URLSearchParams(location.search).has('inspect')) {
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  document.body.style.cssText = 'margin:0;background:#E9ECEF;font:13px -apple-system,system-ui,sans-serif;overflow:hidden;color:#0B1F3A';
+  const view = new THREE.WebGLRenderer({ antialias: true });
+  view.setPixelRatio(devicePixelRatio); view.setSize(innerWidth, innerHeight); view.setClearColor(0xe9ecef);
+  document.body.appendChild(view.domElement);
+  const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 200);
+  cam.position.set(-7, 5.2, -9.5);
+  const controls = new OrbitControls(cam, view.domElement);
+  controls.target.set(0, 1.7, 0); controls.enableDamping = true; controls.autoRotateSpeed = 1.5;
+  const grid = new THREE.GridHelper(24, 48, 0xc3cad3, 0xd5dbe2); scene.add(grid);
+  const sprite = window.renderFrame;
+  window.renderFrame = (p, y) => { grid.visible = false; const url = sprite(p, y); grid.visible = true; body.rotation.y = 0; return url; };
+  addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); view.setSize(innerWidth, innerHeight); });
+
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;top:12px;right:12px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,34,74,.15);max-width:470px';
+  const views = { 'Trás': [0, 2.8, 11.5], 'Frente': [0, 2.6, -11.5], 'Lado': [11.5, 2.6, 0], 'Topo': [0, 13, 0.01], '3/4': [-7, 5.2, -9.5] };
+  panel.innerHTML = '<b>Mascote 3D</b> <span style="color:#5B6B7F">arraste para girar, role para zoom</span><div id="btns" style="margin:10px 0;display:flex;gap:6px;flex-wrap:wrap"></div>'
+    + '<label><input type="checkbox" id="spin"> girar sozinho</label> &nbsp; <label><input type="checkbox" id="dark"> forro escuro</label>'
+    + '<div style="margin-top:12px"><b>Sprites no tamanho do mapa</b> <span style="color:#5B6B7F">(' + OUT / 3 + ' pt, carro rumo ao topo = 0°)</span></div><div id="spr"></div>';
+  document.body.appendChild(panel);
+  for (const [name, pos] of Object.entries(views)) {
+    const b = document.createElement('button'); b.textContent = name;
+    b.style.cssText = 'border:0;border-radius:999px;padding:6px 12px;background:#EEF2F8;color:#003366;font-weight:600;cursor:pointer';
+    b.onclick = () => { cam.position.set(...pos); controls.target.set(0, 1.7, 0); };
+    panel.querySelector('#btns').appendChild(b);
+  }
+  panel.querySelector('#spin').onchange = (e) => { controls.autoRotate = e.target.checked; };
+  panel.querySelector('#dark').onchange = (e) => { window.liner.color.set(e.target.checked ? '#0A1C33' : LINER); drawSprites(); };
+  const drawSprites = () => { panel.querySelector('#spr').innerHTML = ''; for (const pitch of [30, 55]) {
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:center;gap:2px;margin-top:6px;background:#E9ECEF;border-radius:10px;padding:4px';
+    row.innerHTML = '<span style="width:34px;font-size:11px;color:#5B6B7F">' + pitch + '°</span>';
+    for (let yaw = 0; yaw < 360; yaw += 90) {
+      const img = new Image(); img.src = window.renderFrame(pitch, yaw); img.style.cssText = 'width:' + OUT / 3 + 'px;height:' + OUT / 3 + 'px'; img.title = 'pitch ' + pitch + '°, yaw ' + yaw + '°';
+      row.appendChild(img);
+    }
+    panel.querySelector('#spr').appendChild(row);
+  } };
+  drawSprites();
+  const loop = () => { controls.update(); view.render(scene, cam); requestAnimationFrame(loop); };
+  loop();
+}
+</script></body></html>

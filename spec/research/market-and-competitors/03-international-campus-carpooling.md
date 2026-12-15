@@ -1,0 +1,27 @@
+> Research › [Market & Product Research — UFRJ-only Carpooling App](../market-and-competitors.md) › §3. The report's date, scope and labels (such as **unverified**) are set at the top of that file.
+> Sources: the `[Sn]` markers resolve in [sources.md](sources.md).
+
+## 3. International campus carpooling — lessons
+
+| Program | Model | Verification | Incentive | Fate / lesson |
+|---|---|---|---|---|
+| **Zimride** (US, 2007) | Private ride boards licensed to universities (~US$10k/yr); 125+ universities by 2012; 350k users by 2013 | University SSO / Facebook Connect within closed network | Drivers set fares with suggested costs | Enterprise revenue steady, consumer growth slow → founders pivoted to Lyft (2012); sold to Enterprise 2013; public board closed 2015; **suspended 31 Dec 2020**. Lesson: closed institutional networks retain; open consumer carpool doesn't grow. [S73][S74][S75] |
+| **Scoop** (US, 2015) | Enterprise commute carpool, one leg at a time, per-ride pricing, volume-based B2B pricing | Work email | Employer-paid subsidies (e.g. Stanford Research Park: US$2 off per ride, promo credits, driver reimbursement, launched Aug 2025) | **75k rides/week → −98% in 4 weeks (2020)**; layoffs; pivoted to hybrid-work software; carpool still sold. Lesson: volume-priced B2B collapses with any commute shock. [S76][S77][S78] |
+| **Hitch** (Texas) | Intercity **station-to-station** (campus "stations"), scheduled departures, $20–35/seat | Driver background + driving record; riders reviewed 360° | **5% student discount by linking school email**; student driver program (up to $600) | Growing on university lanes (UT Austin, A&M). Lesson: fixed stations + schedules make matching trivial. [S79][S80] |
+| **Liftshare** (UK) | Private schemes per university inside a national network (Edinburgh, Exeter, Kent, Surrey, Ulster, Coventry, UCA) | University scheme membership; only first name shown | Savings framing (~£1,000/yr) | Long-lived because universities host it as an official travel-plan tool. [S81][S82] |
+| **Karos Campus** (France) | Daily commute app; partners with student unions (BDE) | Address-based matching, app account | **Passengers ride free for 1 year; drivers still paid by the app; BDE paid per signup** | Alive; 2025 added AI trip prediction. Lesson: pay the supply side, make demand free, pay the student org. [S83] |
+| **BlaBlaCar Daily / ex-Klaxit** (France) | Daily commuting; drivers earn €1.50–8 per passenger per trip, funded by metropolitan authorities and universities (Montpellier, Toulon, Angers, Avignon, La Rochelle) | Account + phone | Free/subsidized for passengers; **under-26 ambassador program**; referral €20/€5; **driver bonus €100 after 10 trips in 3 months** | Alive and expanding. Lesson: public subsidy + recurring-route matching + ambassadors. [S84][S85][S86][S87] |
+| **Mobicoop** (France) | Cooperative (SCIC, 1,100 members), free software, **no commission** | Account | Values-based | Alive but niche; proves a no-commission model can survive as a commons. [S88] |
+| **UC Berkeley** | "Berkeley Moves + Carpool" platform + Bay Area program with Scoop/Waze; $1 Waze Carpool rides for berkeley.edu holders (while Waze existed) | .edu address | **Reserved carpool parking until 9 am; discounted permits; guaranteed ride home (6 emergency Uber/Lyft/taxi rides per year)** | Institutional, ongoing. [S89][S90] |
+| **Stanford** | Commute Club: up to US$216/yr for not buying a parking permit; prize drawings; SRP Scoop launch 2025 | Work/student ID | Cash-in-lieu-of-parking | Lesson: parking policy is the strongest lever universities own. [S91][S92] |
+| **Facebook groups / slugging** | Zero-tech, fixed pickup points at peak hours (DC, SF) | Social proof | None | Persist for decades. HN consensus: "real-time user density is the real issue", driver pay of ~$5 "never justifies the hassle", and early apps hit laws against pricing rides. [S93] |
+
+**Extracted lessons**
+1. **Critical mass is local, not national.** Every survivor is a closed community (one university, one employer, one lane). Zimride and Waze died on the open-market side; their closed pieces lasted longest. UFRJ's ~10k daily driver-cars plus a 53% pre-existing carpool habit is an unusually dense pool.
+2. **Schedule-based beats on-demand for commuting.** Karos, BlaBlaCar Daily, Liftshare, Hitch and Caronaê all match on recurring routes/times or fixed stations; on-demand carpool only works with paid professional drivers.
+3. **Trust comes from the institution, not the app.** .edu/intranet login (Zimride, Caronaê), first-name-only display (Liftshare), mutual friends (Caronaê/Waze) and women-only modes (BlaBlaCar, Uber, 99) are the recurring trust devices. 81% of UFRJ respondents said an institution-gated app would be trustworthy.
+4. **Someone must pay the driver, or expectations must be set at cost-sharing.** Waze/BlaBlaCar cap prices to signal non-commercial intent; Karos/Daily subsidize drivers; Caronaê refused money in-app (and relied on off-app arrangements).
+5. **Shocks kill volume-dependent models.** COVID ended Zimride, Scoop's original business, Waze Carpool and Caronaê alike. Keep fixed costs near zero (server + store fees were literally what killed Caronaê).
+6. **Physical anchors matter.** Hubs (Caronaê's 10 hubs, UFPR's painted points, Hitch stations, slugging lines) fix the "where do we meet" problem and give the app a visible presence on campus.
+
+---

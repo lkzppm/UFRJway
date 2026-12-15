@@ -1,0 +1,12 @@
+> Research › [UFRJway — Technical research for the product spec](../tech-and-transit-data.md) › §3. The report's date, scope and labels (such as **unverified**) are set at the top of that file.
+> Sources: [sources.md](sources.md), group "Mobile stack".
+
+## 3. Mobile stack: Expo vs Flutter
+
+- **Expo state (Sep 2026)**: SDK 55 (Feb 2026, RN 0.83, React 19.2, old architecture fully removed); **SDK 56 (21 May 2026, RN 0.85, Hermes V1 default, Expo UI stable, expo-router no longer depends on React Navigation — codemod required, min iOS 16.4)**; **SDK 57 (30 Jun 2026, RN 0.86, "no breaking changes" minor release** that fixes the Hermes V1 memory regression affecting reanimated/worklets). EAS Observe (observability) GA 20 Aug 2026; passkey sign-in on EAS. Expo has moved to a cadence of non-breaking releases between majors.
+- **EAS pricing**: Free — **15 Android + 15 iOS builds/month, low-priority queue, 1 concurrency, EAS Update to 1,000 MAU, 100 GiB edge bandwidth, 20 GiB storage, EAS Submit included**. Starter **$19/month — $45 build credit, high-priority queue, updates to 3,000 MAU (overage available)**. Production $199/month ($225 credit, 2 concurrencies, 50k MAU, 1 TiB). Extra builds: Android $1 (medium)/$2 (large), iOS $2/$4. You can also build locally (`npx expo run:ios`) or on GitHub Actions for $0 and only use EAS Submit/Update.
+- **expo-notifications**: push **no longer works in Expo Go since SDK 53** — dev build required. Expo Push Service is free, no volume cap, **600 notifications/s per project**, 100 tokens per request; Android needs your FCM v1 service-account credentials, iOS needs an APNs key (managed by EAS credentials).
+- **Flutter**: stronger for design-heavy custom UI and marginally better cold start/frames (Impeller), but Dart is a separate ecosystem; fewer drop-in packages for Supabase/Maps/analytics in RN-style workflows; no equivalent to EAS Update OTA out of the box (Shorebird exists, paid). Hiring/contributor pool among UFRJ students is far larger for TypeScript/React.
+- **Recommendation: Expo (SDK 57, expo-router, TypeScript)**. Rationale: single language with the backend (Supabase edge functions are TypeScript), OTA updates for rapid iteration during the semester, EAS free tier covers a pilot, mature Supabase/PostHog/Sentry/MapLibre/react-native-maps integrations, Expo UI + drop-in components reduce the need for community libs. Use development builds from day one (push, maps, PostHog replay and background tasks all require it anyway).
+
+---
