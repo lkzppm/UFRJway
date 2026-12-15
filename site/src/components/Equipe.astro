@@ -1,7 +1,7 @@
 ---
-/** Autoria (Grupo P) e os quatro trabalhos da disciplina, com os links da entrega. */
+/** Autoria (Grupo P), os sete trabalhos da disciplina e o relatório final, com os links da entrega. */
 import Icon from './Icon.astro';
-import { EQUIPE, PLANILHA, REPO, TRABALHOS } from '../data/site';
+import { EQUIPE, PLANILHA, RELATORIO_FINAL, REPO, TRABALHOS } from '../data/site';
 ---
 
 <section id="equipe" class="section">
@@ -54,6 +54,18 @@ import { EQUIPE, PLANILHA, REPO, TRABALHOS } from '../data/site';
           </li>
         ))
       }
+      <li class="reveal" style={'--d:' + TRABALHOS.length}>
+        <a class="trabalho" href={RELATORIO_FINAL.href}>
+          <span class="trabalho-n trabalho-n--doc" aria-hidden="true">
+            <Icon name="file" size={22} />
+          </span>
+          <span class="trabalho-txt">
+            <strong>{RELATORIO_FINAL.titulo}</strong>
+            <span>{RELATORIO_FINAL.resumo}</span>
+          </span>
+          <Icon name="arrow" size={20} class="icon--go" />
+        </a>
+      </li>
     </ol>
     <div class="equipe-cta reveal">
       <a class="btn btn--primary" href={REPO}>

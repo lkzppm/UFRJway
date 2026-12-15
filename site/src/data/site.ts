@@ -22,34 +22,59 @@ export const SPEC = {
   indice: BLOB + 'spec/README.md',
 };
 
+/** Os trabalhos da disciplina, na ordem do Moodle (a mesma do índice em eel873/README.md). */
 export const TRABALHOS = [
   {
     n: 1,
-    titulo: 'Divulgue o seu projeto + Pirâmide do Valor',
-    resumo: 'Proposta inicial e análise de valor B2C e B2B, a origem desta página.',
-    href: BLOB + 'eel873/proposta-e-valor/README.md',
+    titulo: 'Descrição informal do projeto',
+    resumo: 'A proposta inicial informal do UFRJway, entregue em 25/08/2026.',
+    href: BLOB + 'eel873/descricao-informal/README.md',
   },
   {
     n: 2,
+    titulo: 'Partes interessadas',
+    resumo: 'Planilha com as 17 partes interessadas: necessidades, motivações, poder, influência e engajamento.',
+    href: BLOB + 'eel873/partes-interessadas/README.md',
+  },
+  {
+    n: 3,
     titulo: 'Desejos das partes interessadas',
     resumo: 'Os desejos de cada parte interessada, priorizados com MoSCoW.',
     href: BLOB + 'eel873/desejos-moscow/README.md',
   },
   {
-    n: 3,
+    n: 4,
+    titulo: 'Divulgue o seu projeto + Pirâmide do Valor',
+    resumo: 'Proposta inicial e análise de valor B2C e B2B, a origem desta página.',
+    href: BLOB + 'eel873/proposta-e-valor/README.md',
+  },
+  {
+    n: 5,
     titulo: 'Histórias do usuário',
     resumo: 'Histórias escritas a partir dos desejos, com a planilha de partes interessadas.',
     href: BLOB + 'eel873/historias-do-usuario/README.md',
   },
   {
-    n: 4,
+    n: 6,
     titulo: 'Casos de uso',
     resumo: 'Diagrama de casos de uso e três descrições completas.',
     href: BLOB + 'eel873/casos-de-uso/README.md',
   },
+  {
+    n: 7,
+    titulo: 'Gestão de projeto',
+    resumo: 'Plano de gerenciamento: escopo, EAP, diagrama de rede, cronograma de linha de base, recursos e BAC.',
+    href: BLOB + 'eel873/gestao-de-projeto/README.md',
+  },
 ] as const;
 
-/** Autoria (Grupo P). O caso de uso é o que cada um descreveu no trabalho 4. */
+export const RELATORIO_FINAL = {
+  titulo: 'Relatório final',
+  resumo: 'Resumo consolidado de todos os trabalhos do projeto, em PDF.',
+  href: BLOB + 'eel873/EEL873_2026-2_Relatorio-Final-UFRJway.pdf',
+} as const;
+
+/** Autoria (Grupo P). O caso de uso é o que cada um descreveu no trabalho 6. */
 export const EQUIPE = [
   {
     nome: 'Julio Cesar Menescal',

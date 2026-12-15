@@ -1440,6 +1440,12 @@ html.js .reveal.in .anel-valor {
   color: var(--c-accent-text);
   font: italic 900 1.3rem/1 var(--font-display);
 }
+.trabalho-n--doc {
+  background: var(--c-primary);
+}
+.trabalho .trabalho-n--doc .icon {
+  color: #fff;
+}
 .trabalho-txt {
   display: grid;
   gap: 2px;

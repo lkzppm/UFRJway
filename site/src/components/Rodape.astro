@@ -1,7 +1,7 @@
 ---
 /** Rodapé: links da entrega, fontes numeradas, referências e os avisos (não oficial, sem rastreadores). */
 import Brand from './Brand.astro';
-import { FONTES, PLANILHA, REFERENCIAS, REPO, SPEC, TRABALHOS } from '../data/site';
+import { FONTES, PLANILHA, REFERENCIAS, RELATORIO_FINAL, REPO, SPEC, TRABALHOS } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -19,6 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li><a href={REPO}>Repositório no GitHub</a></li>
           <li><a href={SPEC.indice}>Especificação do produto</a></li>
           <li><a href={PLANILHA}>Planilha das histórias (Google)</a></li>
+          <li><a href={RELATORIO_FINAL.href}>Relatório final (PDF)</a></li>
         </ul>
       </nav>
       <nav class="rodape-col" aria-label="Trabalhos de EEL873">
