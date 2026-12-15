@@ -23,9 +23,9 @@ O UFRJway é um app de carona para a comunidade da UFRJ. Quem já vai de carro p
 | Trabalho | Onde está |
 |---|---|
 | Divulgue o seu projeto + Pirâmide do Valor B2B, B2C | [`eel873/proposta-e-valor/`](eel873/proposta-e-valor/README.md) e a [página do projeto](https://lkzppm.github.io/UFRJway/) |
-| Quais os desejos de suas partes interessadas? (MoSCoW) | [`eel873/desejos-moscow/`](eel873/desejos-moscow/README.md) |
+| Quais os desejos de suas partes interessadas? (MoSCoW) | [PDF](eel873/desejos-moscow/EEL873_2026-2_Desejos-MoSCoW-UFRJway.pdf) · [`eel873/desejos-moscow/`](eel873/desejos-moscow/README.md) |
 | Histórias do Usuário | [planilha Google](https://docs.google.com/spreadsheets/d/1NDd0B9fVvSE6UUclrC3XMlhVfflat7feG0TLdciXcMk/edit) · [`eel873/historias-do-usuario/`](eel873/historias-do-usuario/README.md) |
-| Casos de Uso | [`eel873/casos-de-uso/`](eel873/casos-de-uso/README.md) |
+| Casos de Uso | [PDF](eel873/casos-de-uso/EEL873_2026-2_Casos-de-Uso-UFRJway.pdf) · [`eel873/casos-de-uso/`](eel873/casos-de-uso/README.md) |
 
 ## Conteúdo do repositório
 

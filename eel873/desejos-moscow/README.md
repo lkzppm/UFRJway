@@ -1,5 +1,7 @@
 # Quais os desejos de suas partes interessadas? Priorização MoSCoW do UFRJway
 
+> **Versão em PDF (relatório da entrega):** [EEL873_2026-2_Desejos-MoSCoW-UFRJway.pdf](EEL873_2026-2_Desejos-MoSCoW-UFRJway.pdf)
+
 **EEL873 — Engenharia de Software** · 2026/2 · turma 15208 · Prof. Geraldo Xexéo (COS/UFRJ)
 
 **Grupo P**

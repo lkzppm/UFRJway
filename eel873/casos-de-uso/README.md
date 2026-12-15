@@ -1,5 +1,7 @@
 # Casos de Uso — UFRJway
 
+> **Versão em PDF (relatório da entrega):** [EEL873_2026-2_Casos-de-Uso-UFRJway.pdf](EEL873_2026-2_Casos-de-Uso-UFRJway.pdf)
+
 **EEL873 — Engenharia de Software · 2026/2 · Prof. Geraldo Xexéo · turma 15208**
 **Grupo P:** Julio Cesar Menescal, Eduardo Martins, Lucas Pereira Pacheco de Medeiros
 

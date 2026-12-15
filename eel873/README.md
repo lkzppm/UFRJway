@@ -18,8 +18,8 @@ O **UFRJway** é um app de carona para a comunidade da UFRJ: quem já vai de car
 | # | Trabalho | Onde está |
 |---|---|---|
 | 1 | Divulgue o seu projeto + Pirâmide do Valor B2B, B2C | [`proposta-e-valor/README.md`](proposta-e-valor/README.md) e a [página do projeto](https://lkzppm.github.io/UFRJway/) |
-| 2 | Quais os desejos de suas partes interessadas? (MoSCoW) | [`desejos-moscow/README.md`](desejos-moscow/README.md) · [CSV](desejos-moscow/desejos-moscow.csv) |
+| 2 | Quais os desejos de suas partes interessadas? (MoSCoW) | [PDF](desejos-moscow/EEL873_2026-2_Desejos-MoSCoW-UFRJway.pdf) · [`desejos-moscow/README.md`](desejos-moscow/README.md) · [CSV](desejos-moscow/desejos-moscow.csv) |
 | 3 | Histórias do Usuário | [planilha Google](https://docs.google.com/spreadsheets/d/1NDd0B9fVvSE6UUclrC3XMlhVfflat7feG0TLdciXcMk/edit) · [`historias-do-usuario/README.md`](historias-do-usuario/README.md) · [xlsx](historias-do-usuario/EEL873_2026-2_Historias-do-Usuario_Grupo-P.xlsx) |
-| 4 | Casos de Uso | [`casos-de-uso/README.md`](casos-de-uso/README.md) — diagrama e três descrições completas: [UC-06 Oferecer carona](casos-de-uso/UC-06_Oferecer-Carona.md) (Lucas), [UC-09 Solicitar vaga em carona](casos-de-uso/UC-09_Solicitar-Vaga-Em-Carona.md) (Julio), [UC-13 Realizar carona](casos-de-uso/UC-13_Realizar-Carona.md) (Eduardo) |
+| 4 | Casos de Uso | [PDF](casos-de-uso/EEL873_2026-2_Casos-de-Uso-UFRJway.pdf) · [`casos-de-uso/README.md`](casos-de-uso/README.md) — diagrama e três descrições completas: [UC-06 Oferecer carona](casos-de-uso/UC-06_Oferecer-Carona.md) (Lucas), [UC-09 Solicitar vaga em carona](casos-de-uso/UC-09_Solicitar-Vaga-Em-Carona.md) (Julio), [UC-13 Realizar carona](casos-de-uso/UC-13_Realizar-Carona.md) (Eduardo) |
 
 As partes interessadas usadas em todos os trabalhos são as 17 da planilha T1 entregue pelo grupo, reproduzida na primeira aba da planilha das histórias.
