@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UFRJway — carona entre gente da UFRJ · Grupo P, EEL873</title>
+<meta name="description" content="UFRJway: app de carona solidária para a comunidade UFRJ. Proposta inicial e análise de valor (pirâmides B2C e B2B) do Grupo P em EEL873 — Engenharia de Software, 2026/2.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#003366">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Jakarta";src:url(assets/fonts/plus-jakarta-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(assets/fonts/plus-jakarta-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(assets/fonts/plus-jakarta-sans-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--brand:#003366;--deep:#00224A;--action:#1F5FBF;--action-soft:#E8F0FB;--accent:#F2B705;--accent-soft:#FFF4CC;--accent-deep:#8A6400;
+--canvas:#F5F7FB;--surface:#fff;--alt:#EEF2F8;--ink:#0F1B2D;--muted:#4F5F78;--faint:#5F6E85;--line:#E3E8F0;--danger:#B03224;
+--r:16px;--shadow:0 8px 24px rgba(15,27,45,.10);--max:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.6 "Jakarta",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--action);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--action);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.25rem);font-weight:800;color:var(--brand)}
+h3{font-size:1.25rem;font-weight:700}
+h4{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:1.25rem 0 .5rem}
+p{margin:0 0 1em}
+code{font-size:.92em;background:var(--alt);padding:.1em .35em;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;z-index:20}
+.skip:focus{top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.5rem}
+.lead{font-size:1.125rem;color:var(--muted);max-width:68ch}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--brand);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.nav .logo{display:block;height:36px;flex:none}
+.nav .logo img{height:36px;width:auto;display:block}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:6px 0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:700;padding:8px 10px;border-radius:999px;white-space:nowrap;opacity:.88}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.nav a.gh{background:var(--accent);color:var(--ink);opacity:1}
+@media (max-width:760px){.nav ul li:not(.keep){display:none}}
+/* hero */
+.hero{background:var(--brand);color:#fff;padding:64px 0 88px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:34px;height:6px;background:repeating-linear-gradient(90deg,var(--accent) 0 44px,transparent 44px 72px);opacity:.9}
+.hero .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,1.4rem + 3.6vw,4rem);font-weight:800;letter-spacing:-.025em;margin:.2em 0 .35em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.15rem;color:#D6E4FA;max-width:56ch}
+.hero .meta{font-size:.9rem;color:#B9CBE6;margin-top:1.25rem}
+.hero .logo-big{width:100%;max-width:420px;height:auto;display:block;margin-left:auto}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.75rem}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--ink)}
+.btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn:hover{filter:brightness(1.05)}
+@media (max-width:820px){.hero .grid{grid-template-columns:1fr}.hero .logo-big{order:-1;max-width:260px;margin:0}}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.card{background:var(--surface);border-radius:var(--r);padding:24px}
+.card .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--action-soft);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.card p{color:var(--muted);margin:0}
+.card blockquote{margin:12px 0 0;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink);font-size:.95rem}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.fact{background:var(--brand);color:#fff;border-radius:var(--r);padding:22px 24px}
+.fact b{display:block;font-size:2.25rem;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{color:#D6E4FA;font-size:.95rem}
+.src{font-size:.85rem;color:var(--muted);margin-top:12px}
+@media (max-width:860px){.facts{grid-template-columns:1fr}}
+/* proposal document */
+.doc{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(24px,4vw,48px);max-width:820px;margin:28px auto 0;position:relative}
+.doc::before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:5px;background:var(--accent);border-radius:0 4px 4px 0}
+.doc h3{font-size:1.1rem;letter-spacing:.01em;text-transform:uppercase;color:var(--brand)}
+.doc .by{color:var(--muted);font-weight:700;margin-bottom:1.5em}
+.doc p{text-align:left;hyphens:auto}
+.doc-foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;max-width:820px;margin:16px auto 0;font-size:.9rem;color:var(--muted)}
+/* evolution table */
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--r);overflow:hidden;margin-top:28px;font-size:.95rem}
+.tbl caption{caption-side:top;text-align:left;font-weight:700;color:var(--muted);padding:0 0 10px;font-size:.9rem}
+.tbl th,.tbl td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--brand);color:#fff;font-size:.85rem;letter-spacing:.02em}
+.tbl tbody th{font-weight:700;width:34%;color:var(--ink)}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+@media (max-width:700px){.tbl thead{display:none}.tbl tr{display:block;border-bottom:1px solid var(--line)}.tbl th,.tbl td{display:block;width:auto;border:0}.tbl tbody th{padding-bottom:0}.tbl td::before{content:"No MVP: ";font-weight:700;color:var(--brand)}}
+/* how it works */
+.flows{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.flow{background:var(--surface);border-radius:var(--r);padding:28px}
+.flow h3{display:flex;align-items:center;gap:10px}
+.flow h3 .pill{font-size:.75rem;font-weight:700;background:var(--accent-soft);color:var(--accent-deep);padding:3px 10px;border-radius:999px}
+.steps{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:18px;position:relative}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--accent)}
+.steps .n{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.steps strong{display:block;margin-top:6px}
+.steps p{color:var(--muted);margin:2px 0 0;font-size:.95rem}
+@media (max-width:860px){.flows{grid-template-columns:1fr}}
+.rule{margin-top:24px;background:var(--brand);color:#fff;border-radius:var(--r);padding:24px 28px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.rule b{color:var(--accent);font-size:1.25rem;font-weight:800}
+.rule p{margin:0;color:#D6E4FA}
+@media (max-width:700px){.rule{grid-template-columns:1fr}}
+/* value */
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin:20px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:8px}
+.seg-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:48px 0 6px}
+.seg-title h3{margin:0;font-size:1.4rem;color:var(--brand)}
+.seg-title span{color:var(--muted)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.tier{width:var(--w);background:var(--surface);border-radius:14px;padding:14px 16px 16px;border-top:4px solid var(--brand)}
+.tier:first-child{border-top-color:var(--accent)}
+.tier-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px;font-size:.95rem}
+.tier-h strong{color:var(--brand)}
+.tier-h span[lang]{color:var(--faint);font-size:.8rem;font-style:italic}
+.tier-n{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--muted);background:var(--alt);border-radius:999px;padding:2px 9px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{font-size:.82rem;line-height:1.2;padding:6px 10px;border-radius:999px;background:var(--canvas);color:var(--faint);border:1px solid #D5DCE6;display:inline-flex;align-items:center;gap:5px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.chip.on .ico{color:var(--accent)}
+.chip.no{background:transparent;color:var(--danger);border:1.5px dashed var(--danger);text-decoration:line-through;text-decoration-thickness:1px}
+.chip.no .ico{text-decoration:none}
+.chip sup{color:var(--accent);font-size:.8em}
+@media (max-width:760px){.tier{width:100%}}
+details.just{background:var(--surface);border-radius:var(--r);margin-top:14px}
+details.just summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--brand);list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}
+details.just summary::-webkit-details-marker{display:none}
+details.just summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--accent-deep)}
+details.just[open] summary::after{content:"–"}
+details.just .body{padding:0 20px 18px}
+.why{margin:0;padding-left:1.1rem}
+.why li{margin:.35rem 0;color:var(--ink)}
+.why .en{color:var(--muted);font-size:.88em}
+.why.not li::marker{color:var(--danger)}
+.note{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:12px;padding:16px 20px;margin-top:24px}
+.note p{margin:0}
+.clients{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media (max-width:760px){.clients{grid-template-columns:1fr}}
+/* team + links */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;list-style:none;padding:0}
+.team li{background:var(--surface);border-radius:var(--r);padding:22px;display:flex;align-items:center;gap:14px}
+.avatar{width:52px;height:52px;flex:none;border-radius:50%;background:var(--brand);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:1.05rem}
+.team strong{display:block}
+.team span{color:var(--muted);font-size:.9rem}
+.team .avatar{color:var(--accent);font-size:1.05rem}
+@media (max-width:860px){.team{grid-template-columns:1fr}}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px;list-style:none;padding:0}
+.links a{display:flex;flex-direction:column;gap:2px;background:var(--surface);border-radius:var(--r);padding:18px 20px;text-decoration:none;color:var(--ink);border:1px solid transparent;min-height:48px}
+.links a:hover{border-color:var(--action)}
+.links a strong{color:var(--action)}
+.links a span{color:var(--muted);font-size:.9rem}
+@media (max-width:700px){.links{grid-template-columns:1fr}}
+.alt-bg{background:var(--surface)}
+.alt-bg .card,.alt-bg .flow,.alt-bg .tier,.alt-bg details.just,.alt-bg .team li,.alt-bg .links a{background:var(--canvas)}
+footer{background:var(--brand);color:#B9CBE6;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer img{height:34px;width:auto}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav" role="banner">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="UFRJway, início"><img src="assets/logo-horizontal-negative.svg" alt="" width="100" height="36"></a>
+    <nav aria-label="Seções"><ul>
+      <li><a href="#problema">Problema</a></li>
+      <li><a href="#proposta">Proposta</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li class="keep"><a href="#valor">Valor</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li class="keep"><a class="gh" href="https://github.com/lkzppm/UFRJway">GitHub</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<div class="hero" id="topo">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow" style="color:var(--accent)">EEL873 · Engenharia de Software · 2026/2</div>
+      <h1>Carona entre gente <em>da UFRJ</em>.</h1>
+      <p>O UFRJway organiza a carona solidária da comunidade UFRJ: quem já vai dirigir até o campus publica a carona, quem precisa pede uma vaga, e os dois dividem o custo real da viagem. Ninguém lucra com a carona.</p>
+      <div class="btns">
+        <a class="btn primary" href="#valor">Ver a análise de valor</a>
+        <a class="btn ghost" href="https://github.com/lkzppm/UFRJway">Repositório no GitHub</a>
+      </div>
+      <p class="meta">Grupo P — Julio Cesar Menescal, Eduardo Martins e Lucas Pereira Pacheco de Medeiros · Prof. Geraldo Xexéo</p>
+    </div>
+    <img class="logo-big" src="assets/logo-horizontal-negative.svg" alt="Logotipo do UFRJway: um capacete sobre duas rodas ao lado do nome UFRJway" width="420" height="152">
+  </div>
+</div>
+
+<section id="problema" aria-labelledby="problema-t">
+  <div class="wrap">
+    <div class="eyebrow">O problema</div>
+    <h2 id="problema-t">A carona já existe. Falta organizar.</h2>
+    <p class="lead">Ir e voltar da UFRJ, sobretudo da Cidade Universitária, na Ilha do Fundão, é difícil. Muita gente já divide carro, mas o encontro acontece em grupos de mensagens, sem organização e sem saber quem é quem.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Organização</span><h3>Ofertas que somem</h3><p>Em grupos de mensagens, pedidos e ofertas se perdem entre outras conversas e fica difícil achar trajeto e horário compatíveis.</p></div>
+      <div class="card"><span class="tag">Segurança</span><h3>Quem é quem?</h3><p>No grupo nem sempre dá para saber quem oferece ou pede a carona, nem se a pessoa é mesmo da comunidade universitária.</p></div>
+      <div class="card"><span class="tag">Barreira social</span><h3>Vergonha de pedir</h3><p>Quem acabou de entrar conhece pouca gente e pode não se sentir à vontade para pedir carona em público.</p></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>1,4</b><span>ocupante por carro em média nos principais centros do Fundão: os bancos vazios já circulam.</span></div>
+      <div class="fact"><b>81%</b><span>dos respondentes confiariam num app restrito à comunidade UFRJ.</span></div>
+      <div class="fact"><b>76%</b><span>queriam um ponto de encontro físico para a carona.</span></div>
+    </div>
+    <p class="src">Fonte: pesquisa do Caronaê com 701 respondentes e dados do Plano Diretor, publicados no ENEDS 2016, reunidos na especificação do UFRJway (<a href="https://github.com/lkzppm/UFRJway/blob/main/spec/01-problem-and-context.md">spec/01 §4</a>). São dados de 2016, ainda não medidos de novo.</p>
+  </div>
+</section>
+
+<section id="proposta" class="alt-bg" aria-labelledby="proposta-t">
+  <div class="wrap">
+    <div class="eyebrow">Proposta inicial informal</div>
+    <h2 id="proposta-t">Como tudo começou: o texto de 25/08/2026</h2>
+    <p class="lead">Transcrição fiel da proposta entregue pelo grupo na disciplina, quando o projeto ainda não tinha nome. Só as quebras de linha do PDF foram juntadas em parágrafos.</p>
+    <article class="doc" aria-label="Proposta inicial informal">
+      <h3>Descrição – Software para Caronas Universitárias</h3>
+      <p class="by">Grupo P (Julio Cesar Menescal, Eduardo Martins e Lucas Pacheco)</p>
+      <p>Atualmente, muitos estudantes universitários se deslocam diariamente para a universidade utilizando veículos próprios, enquanto outros dependem de transporte público, aplicativos de transporte ou caronas de colegas. A oferta e a procura por caronas geralmente ocorre de maneira informal, principalmente por meio de grupos de mensagens. Apesar de facilitarem o contato entre os alunos, a grande quantidade de mensagens faz com que ofertas e pedidos de carona sejam facilmente perdidos entre outras conversas, dificultando o encontro entre pessoas com trajetos e horários compatíveis.</p><p>Além da falta de organização, esse modelo apresenta questões relacionadas à segurança. Em grupos de mensagens, nem sempre é possível saber claramente quem está oferecendo ou solicitando uma carona e se a pessoa realmente pertence à comunidade universitária. No sistema proposto, motoristas e passageiros deverão possuir cadastro e identificação, permitindo saber previamente com quem irão compartilhar a viagem. O histórico de caronas e as avaliações de outros usuários também poderão fornecer maior confiança aos participantes.</p><p>Existe ainda uma barreira social, principalmente para estudantes recém-ingressados que ainda conhecem poucas pessoas e podem se sentir desconfortáveis em pedir carona publicamente em um grupo. Com uma plataforma própria, será possível consultar as ofertas existentes e solicitar uma vaga diretamente pelo sistema.</p><p>A proposta é, portanto, centralizar e organizar o compartilhamento de caronas entre membros da comunidade universitária. O motorista poderá informar origem, destino, data, horário e quantidade de vagas disponíveis. Os passageiros poderão pesquisar caronas compatíveis e solicitar uma vaga, cabendo ao motorista aceitar ou recusar a solicitação. O número de vagas será atualizado conforme as confirmações, e os participantes poderão cancelar sua participação antes da viagem.</p><p>Após a realização da carona, motoristas e passageiros poderão avaliar a experiência, contribuindo para a construção de um histórico dos usuários. Dessa forma, pretende-se substituir ou complementar a organização informal dos grupos de mensagens por um ambiente centralizado para ofertar, encontrar e solicitar caronas, tornando o processo mais organizado, acessível e seguro.</p>
+    </article>
+    <div class="doc-foot"><span>Entregue em 25/08/2026 · EEL873 · Grupo P</span><a href="https://github.com/lkzppm/UFRJway/blob/main/eel873/proposta-e-valor/proposta-inicial-grupo-p.pdf">Ver o PDF original</a></div>
+
+    <table class="tbl">
+      <caption>Como a proposta evoluiu até o escopo do MVP (spec/04 §3)</caption>
+      <thead><tr><th scope="col">Na proposta</th><th scope="col">No MVP do UFRJway</th></tr></thead>
+      <tbody><tr><th scope='row'>“cadastro e identificação”</th><td>Cadastro só com e-mail institucional (<code>@ufrj.br</code> ou <code>*.ufrj.br</code>) e código de uso único; selo “Motorista verificado” após revisão de CNH-e, CRLV-e e selfie.</td></tr><tr><th scope='row'>motorista informa “origem, destino, data, horário e quantidade de vagas”</th><td>Toda carona tem uma ponta num campus: Ida ou Volta, ponto do campus e bairro ou endereço, horário com tolerância, de 1 a 4 vagas, e opção recorrente.</td></tr><tr><th scope='row'>“pesquisar caronas compatíveis”</th><td>Busca com filtros “só mulheres” e “só motorista verificado”; trajetos salvos com aviso e pedido automático opcional; lista de espera em carona lotada.</td></tr><tr><th scope='row'>“cabendo ao motorista aceitar ou recusar”</th><td>Mantido. Nome completo, placa, WhatsApp, chave Pix e chat só abrem depois da vaga confirmada.</td></tr><tr><th scope='row'>(não tratava de dinheiro)</th><td>Contribuição calculada pelo app e limitada ao custo real; Pix copia-e-cola direto ao motorista, fora do app; “Ver a conta” e comprovante de rateio.</td></tr><tr><th scope='row'>“questões relacionadas à segurança”</th><td>Carona só para mulheres, compartilhar viagem, SOS, “Acompanhar ao vivo”, denúncia e bloqueio, código de conduta.</td></tr><tr><th scope='row'>“poderão cancelar sua participação”</th><td>Cancelamento grátis até 2 h antes; depois conta como tardio; não aparecer conta falta; 3 faltas suspendem a conta. Sem multa em dinheiro.</td></tr><tr><th scope='row'>“avaliar a experiência”</th><td>Avaliação de 1 a 5 separada por papel (motorista e passageiro), exibida a partir de 3 avaliações, mais selos.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="como-funciona" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="eyebrow">Como funciona</div>
+    <h2 id="como-t">Dois lados do carro, uma carona</h2>
+    <p class="lead">Toda carona tem uma ponta num campus da UFRJ: <b>Ida</b> (pra UFRJ) ou <b>Volta</b> (da UFRJ). O motorista publica uma viagem que já ia fazer; ninguém chama carro.</p>
+    <div class="flows">
+      <div class="flow"><h3>Passageiro <span class="pill">quem pede</span></h3><ol class="steps"><li><span class="n" aria-hidden="true">1</span><div><strong>Entra com o e-mail da UFRJ</strong><p>Código de 6 dígitos no e-mail <code>@ufrj.br</code>; perfil com nome, papel e unidade.</p></div></li><li><span class="n" aria-hidden="true">2</span><div><strong>Busca a carona</strong><p><b>Ida</b> (pra UFRJ) ou <b>Volta</b> (da UFRJ), ponto do campus, bairro ou endereço e dia. Filtros: só mulheres, só motorista verificado.</p></div></li><li><span class="n" aria-hidden="true">3</span><div><strong>Pede a vaga</strong><p>O motorista aceita ou recusa. Lotou? Entra na lista de espera ou salva o trajeto com “Avise-me”.</p></div></li><li><span class="n" aria-hidden="true">4</span><div><strong>Vaga confirmada</strong><p>Abrem o chat da carona, o nome completo, a placa e a chave Pix do motorista.</p></div></li><li><span class="n" aria-hidden="true">5</span><div><strong>No dia</strong><p>Confirma presença, compartilha a viagem com alguém de confiança e acompanha o carro ao vivo. SOS sempre visível.</p></div></li><li><span class="n" aria-hidden="true">6</span><div><strong>Depois</strong><p>Paga a contribuição por Pix copia-e-cola direto ao motorista e avalia a carona.</p></div></li></ol></div>
+      <div class="flow"><h3>Motorista <span class="pill">quem oferece</span></h3><ol class="steps"><li><span class="n" aria-hidden="true">1</span><div><strong>Cadastra o carro</strong><p>Modelo, cor e placa. Pode enviar CNH-e, CRLV-e e selfie para o selo de verificado.</p></div></li><li><span class="n" aria-hidden="true">2</span><div><strong>Publica a carona</strong><p>Sentido, ponto do campus, bairro, horário com tolerância e de 1 a 4 vagas, uma vez ou toda semana.</p></div></li><li><span class="n" aria-hidden="true">3</span><div><strong>Vê a contribuição sugerida</strong><p>Custo estimado dividido pelos ocupantes, com teto. Pode baixar ou oferecer grátis; nunca passar do teto.</p></div></li><li><span class="n" aria-hidden="true">4</span><div><strong>Aceita ou recusa pedidos</strong><p>Vê a nota e as faltas de quem pede. A carona fecha sozinha quando lota.</p></div></li><li><span class="n" aria-hidden="true">5</span><div><strong>No dia</strong><p>Marca “Saindo” e “Concluída”; os passageiros acompanham o carro enquanto o app está aberto.</p></div></li><li><span class="n" aria-hidden="true">6</span><div><strong>Depois</strong><p>Marca “recebi” e avalia os passageiros. Pode repetir a carona com um toque.</p></div></li></ol></div>
+    </div>
+    <div class="rule"><b>Rateio, não corrida.</b><p>A contribuição por passageiro nunca passa do custo da viagem dividido pelos ocupantes, e o motorista sempre paga a parte dele. O dinheiro vai do passageiro para o motorista por Pix, fora do app. No MVP o UFRJway não cobra nada.</p></div>
+  </div>
+</section>
+
+<section id="valor" class="alt-bg" aria-labelledby="valor-t">
+  <div class="wrap">
+    <div class="eyebrow">Análise de valor</div>
+    <h2 id="valor-t">O que o UFRJway entrega, pelas pirâmides de valor</h2>
+    <p class="lead">Usamos os Elementos de Valor da Bain &amp; Company: 30 elementos para consumidores (B2C, HBR 2016) e 40 para empresas e instituições (B2B, HBR 2018), apresentados no deck 10 do Prof. Xexéo. Cada elemento escolhido corresponde a uma funcionalidade do MVP; o que não tem funcionalidade não entrou.</p>
+    <ul class="legend" aria-label="Legenda">
+      <li><span class="chip on"><span class="ico" aria-hidden="true">✓</span>Entregue</span></li>
+      <li><span class="chip no"><span class="ico" aria-hidden="true">✕</span>Não entrega, de propósito</span></li>
+      <li><span class="chip">Não se aplica</span></li>
+      <li><span>* hipótese ainda não medida com usuários</span></li>
+    </ul>
+
+    
+<div class="seg-title"><h3 id="b2c-passageiro">Passageiro</h3><span>B2C · quem pede a vaga — estudantes, servidores e docentes sem carro</span></div>
+<div class="pyr" role="group" aria-label="Pirâmide B2C — Passageiro"><div class="tier" style="--w:58%"><div class="tier-h"><strong>Impacto social</strong> <span lang="en">Social impact</span><span class="tier-n">1 de 1</span></div><ul class="chips"><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Autotranscendência<sup aria-hidden="true">*</sup><span class="sr"> (entregue, hipótese)</span></li></ul></div><div class="tier" style="--w:72%"><div class="tier-h"><strong>Muda a vida</strong> <span lang="en">Life changing</span><span class="tier-n">1 de 5</span></div><ul class="chips"><li class="chip">Esperança</li><li class="chip">Autorrealização</li><li class="chip">Motivação</li><li class="chip">Tradição</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Associação/Pertencimento<span class="sr"> (entregue)</span></li></ul></div><div class="tier" style="--w:86%"><div class="tier-h"><strong>Emocional</strong> <span lang="en">Emotional</span><span class="tier-n">3 de 10</span></div><ul class="chips"><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Reduz ansiedade<span class="sr"> (entregue)</span></li><li class="chip no"><span class="ico" aria-hidden="true">✕</span>Recompensa<span class="sr"> (deliberadamente não entregue)</span></li><li class="chip">Nostalgia</li><li class="chip">Design/estética</li><li class="chip">Valor de distintivo</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Bem-estar<sup aria-hidden="true">*</sup><span class="sr"> (entregue, hipótese)</span></li><li class="chip">Valor terapêutico</li><li class="chip">Diversão/entretenimento</li><li class="chip">Atratividade</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Fornece acesso<span class="sr"> (entregue)</span></li></ul></div><div class="tier" style="--w:100%"><div class="tier-h"><strong>Funcional</strong> <span lang="en">Functional</span><span class="tier-n">6 de 14</span></div><ul class="chips"><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Economiza tempo<span class="sr"> (entregue)</span></li><li class="chip">Simplifica</li><li class="chip">Gera dinheiro</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Reduz risco<span class="sr"> (entregue)</span></li><li class="chip">Organiza</li><li class="chip no"><span class="ico" aria-hidden="true">✕</span>Integra<span class="sr"> (deliberadamente não entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Conecta<span class="sr"> (entregue)</span></li><li class="chip">Reduz esforço</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Evita aborrecimentos<span class="sr"> (entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Reduz custo<span class="sr"> (entregue)</span></li><li class="chip">Qualidade</li><li class="chip">Variedade</li><li class="chip">Apelo sensorial</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Informa<span class="sr"> (entregue)</span></li></ul></div></div>
+<details class="just"><summary>Por que cada elemento — Passageiro</summary><div class="body"><h4>Impacto social</h4><ul class="why"><li><strong>Autotranscendência</strong> <span class="en" lang="en">(Self-transcendence)</span> — Ocupar um banco que iria vazio: menos carros com uma pessoa só no acesso à ilha. Efeito agregado é hipótese.</li></ul><h4>Muda a vida</h4><ul class="why"><li><strong>Associação/Pertencimento</strong> <span class="en" lang="en">(Affiliation and belonging)</span> — O calouro pede a vaga direto ao motorista, numa comunidade fechada à UFRJ, sem se expor no grupo.</li></ul><h4>Emocional</h4><ul class="why"><li><strong>Reduz ansiedade</strong> <span class="en" lang="en">(Reduces anxiety)</span> — Carona só para mulheres, compartilhar viagem com alguém de confiança, SOS e “Acompanhar ao vivo”.</li><li><strong>Bem-estar</strong> <span class="en" lang="en">(Wellness)</span> — Trocar uma viagem longa de ônibus pela carona tende a cansar menos. Hipótese ainda não medida.</li><li><strong>Fornece acesso</strong> <span class="en" lang="en">(Provides access)</span> — Uma opção de transporte onde o ônibus é irregular à noite e as linhas para fora da cidade são poucas.</li></ul><h4>Funcional</h4><ul class="why"><li><strong>Economiza tempo</strong> <span class="en" lang="en">(Saves time)</span> — A busca filtra por sentido, bairro e dia; o trajeto salvo avisa quando surge uma carona que serve. Nada de ler dezenas de mensagens de grupo.</li><li><strong>Reduz risco</strong> <span class="en" lang="en">(Reduces risk)</span> — Só entra quem tem e-mail da UFRJ; motoristas podem ter o selo de verificado (CNH-e, CRLV-e e selfie revisados).</li><li><strong>Conecta</strong> <span class="en" lang="en">(Connects)</span> — Liga quem tem banco vazio a quem faz o mesmo trajeto.</li><li><strong>Evita aborrecimentos</strong> <span class="en" lang="en">(Avoids hassles)</span> — O app calcula e mostra a conta, o Pix é copia-e-cola e carona lotada tem lista de espera: sem negociação constrangedora.</li><li><strong>Reduz custo</strong> <span class="en" lang="en">(Reduces cost)</span> — Contribuição limitada ao custo real dividido pelos ocupantes, com o motorista pagando a parte dele; pode ser grátis. Sem taxa no MVP.</li><li><strong>Informa</strong> <span class="en" lang="en">(Informs)</span> — Antes de pedir, o passageiro vê unidade, selos, nota e faltas do motorista; no dia, onde o carro está e quanto falta.</li></ul><h4>Não entrega, de propósito</h4><ul class="why not"><li><strong>Integra</strong> <span class="en" lang="en">(Integrates)</span> — Mostrar o próximo BRT, ônibus ou Intercampi junto da carona está planejado para a v1.1, fora do MVP.</li><li><strong>Recompensa</strong> <span class="en" lang="en">(Rewards me)</span> — Não há pontos nem programa de fidelidade.</li></ul></div></details>
+    
+<div class="seg-title"><h3 id="b2c-motorista">Motorista</h3><span>B2C · quem já dirige até o campus e tem vagas livres</span></div>
+<div class="pyr" role="group" aria-label="Pirâmide B2C — Motorista"><div class="tier" style="--w:58%"><div class="tier-h"><strong>Impacto social</strong> <span lang="en">Social impact</span><span class="tier-n">1 de 1</span></div><ul class="chips"><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Autotranscendência<span class="sr"> (entregue)</span></li></ul></div><div class="tier" style="--w:72%"><div class="tier-h"><strong>Muda a vida</strong> <span lang="en">Life changing</span><span class="tier-n">1 de 5</span></div><ul class="chips"><li class="chip">Esperança</li><li class="chip">Autorrealização</li><li class="chip">Motivação</li><li class="chip">Tradição</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Associação/Pertencimento<span class="sr"> (entregue)</span></li></ul></div><div class="tier" style="--w:86%"><div class="tier-h"><strong>Emocional</strong> <span lang="en">Emotional</span><span class="tier-n">2 de 10</span></div><ul class="chips"><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Reduz ansiedade<span class="sr"> (entregue)</span></li><li class="chip no"><span class="ico" aria-hidden="true">✕</span>Recompensa<span class="sr"> (deliberadamente não entregue)</span></li><li class="chip">Nostalgia</li><li class="chip">Design/estética</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Valor de distintivo<span class="sr"> (entregue)</span></li><li class="chip">Bem-estar</li><li class="chip">Valor terapêutico</li><li class="chip">Diversão/entretenimento</li><li class="chip">Atratividade</li><li class="chip">Fornece acesso</li></ul></div><div class="tier" style="--w:100%"><div class="tier-h"><strong>Funcional</strong> <span lang="en">Functional</span><span class="tier-n">6 de 14</span></div><ul class="chips"><li class="chip">Economiza tempo</li><li class="chip">Simplifica</li><li class="chip no"><span class="ico" aria-hidden="true">✕</span>Gera dinheiro<span class="sr"> (deliberadamente não entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Reduz risco<span class="sr"> (entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Organiza<span class="sr"> (entregue)</span></li><li class="chip">Integra</li><li class="chip">Conecta</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Reduz esforço<span class="sr"> (entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Evita aborrecimentos<span class="sr"> (entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Reduz custo<span class="sr"> (entregue)</span></li><li class="chip">Qualidade</li><li class="chip">Variedade</li><li class="chip">Apelo sensorial</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Informa<span class="sr"> (entregue)</span></li></ul></div></div>
+<details class="just"><summary>Por que cada elemento — Motorista</summary><div class="body"><h4>Impacto social</h4><ul class="why"><li><strong>Autotranscendência</strong> <span class="en" lang="en">(Self-transcendence)</span> — Ajudar o colega que mora longe ou sai tarde, a ponto de oferecer a carona de graça.</li></ul><h4>Muda a vida</h4><ul class="why"><li><strong>Associação/Pertencimento</strong> <span class="en" lang="en">(Affiliation and belonging)</span> — A carona recorrente forma um grupo fixo de colegas de trajeto, com chat da carona.</li></ul><h4>Emocional</h4><ul class="why"><li><strong>Reduz ansiedade</strong> <span class="en" lang="en">(Reduces anxiety)</span> — O motorista escolhe quem leva; placa e chave Pix só aparecem para vaga confirmada; denúncia e bloqueio.</li><li><strong>Valor de distintivo</strong> <span class="en" lang="en">(Badge value)</span> — Selos “Motorista verificado”, caronas concluídas e zero faltas mostram reputação na comunidade.</li></ul><h4>Funcional</h4><ul class="why"><li><strong>Reduz risco</strong> <span class="en" lang="en">(Reduces risk)</span> — Passageiros da UFRJ, com nota e faltas visíveis antes do aceite; comprovante de rateio para os trechos intermunicipais.</li><li><strong>Organiza</strong> <span class="en" lang="en">(Organizes)</span> — Pedidos num lugar só, aceitar/recusar, vagas que se atualizam e lista de espera que preenche vaga liberada.</li><li><strong>Reduz esforço</strong> <span class="en" lang="en">(Reduces effort)</span> — Publica uma vez para o período (carona recorrente) e repete com “Publicar de novo”; o valor vem calculado.</li><li><strong>Evita aborrecimentos</strong> <span class="en" lang="en">(Avoids hassles)</span> — Sem spam de grupo e sem conversa sobre dinheiro: Pix copia-e-cola, “paguei” e “recebi”.</li><li><strong>Reduz custo</strong> <span class="en" lang="en">(Reduces cost)</span> — O rateio cobre parte do combustível e dos pedágios de uma viagem que o motorista faria de qualquer jeito.</li><li><strong>Informa</strong> <span class="en" lang="en">(Informs)</span> — O quadro de demanda mostra quantas pessoas querem cada corredor e horário antes de publicar.</li></ul><h4>Não entrega, de propósito</h4><ul class="why not"><li><strong>Gera dinheiro</strong> <span class="en" lang="en">(Makes money)</span> — Carona solidária, não transporte remunerado: a contribuição é limitada ao custo e o motorista paga a parte dele. O app nunca fala em ganhos.</li><li><strong>Recompensa</strong> <span class="en" lang="en">(Rewards me)</span> — Bônus, vale-combustível ou pontos para o motorista seriam remuneração disfarçada.</li></ul></div></details>
+
+    <div class="seg-title"><h3 id="b2b">Cliente institucional</h3><span>B2B · hipótese de modelo</span></div>
+    <div class="note"><p><strong>O MVP é B2C.</strong> Não há cliente institucional nem convênio assinado, e nada aqui sugere endosso da UFRJ. A pirâmide B2B descreve o valor que o UFRJway ofereceria a uma instituição que apoiasse o projeto.</p></div>
+    <div class="clients">
+      <div class="card"><span class="tag">Cliente hipotético</span><h3>UFRJ — Prefeitura Universitária e DISEG</h3><p>Com a Reitoria como instância de qualquer convênio. Querem controle dos pontos de embarque e pontos monitorados, para tirar alunos de áreas de risco.</p></div>
+      <div class="card"><span class="tag">Financiador hipotético</span><h3>Fundo Verde</h3><p>Pode dar viabilidade financeira ao projeto. O Caronaê, app anterior da UFRJ, parou por falta de dinheiro para servidor.</p></div>
+    </div>
+    <div class="pyr" role="group" aria-label="Pirâmide B2B — cliente institucional"><div class="tier" style="--w:58%"><div class="tier-h"><strong>Valor inspiracional</strong> <span lang="en">Inspirational value</span><span class="tier-n">1 de 3</span></div><ul class="chips"><li class="chip">Visão</li><li class="chip">Esperança</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Responsabilidade social<span class="sr"> (entregue)</span></li></ul></div><div class="tier" style="--w:68%"><div class="tier-h"><strong>Valor individual</strong> <span lang="en">Individual value</span><span class="tier-n">1 de 7</span></div><ul class="chips"><li class="chip">Expansão de rede</li><li class="chip">Empregabilidade</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Garantia de reputação<span class="sr"> (entregue)</span></li><li class="chip">Design e estética</li><li class="chip">Crescimento e desenvolvimento</li><li class="chip">Redução de ansiedade</li><li class="chip">Diversão e vantagens</li></ul></div><div class="tier" style="--w:79%"><div class="tier-h"><strong>Facilidade de fazer negócios</strong> <span lang="en">Ease of doing business value</span><span class="tier-n">4 de 21</span></div><ul class="chips"><li class="chip">Economia de tempo</li><li class="chip">Redução de esforço</li><li class="chip">Menos aborrecimentos</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Informação<span class="sr"> (entregue)</span></li><li class="chip">Transparência</li><li class="chip">Organização</li><li class="chip">Simplificação</li><li class="chip">Conexão</li><li class="chip no"><span class="ico" aria-hidden="true">✕</span>Integração<span class="sr"> (deliberadamente não entregue)</span></li><li class="chip">Disponibilidade</li><li class="chip">Variedade</li><li class="chip">Configurabilidade</li><li class="chip">Capacidade de resposta</li><li class="chip">Expertise</li><li class="chip">Comprometimento</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Estabilidade<span class="sr"> (entregue)</span></li><li class="chip">Adequação cultural</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Redução de risco<span class="sr"> (entregue)</span></li><li class="chip">Alcance</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Flexibilidade<span class="sr"> (entregue)</span></li><li class="chip">Qualidade dos componentes</li></ul></div><div class="tier" style="--w:90%"><div class="tier-h"><strong>Valor funcional</strong> <span lang="en">Functional value</span><span class="tier-n">2 de 5</span></div><ul class="chips"><li class="chip no"><span class="ico" aria-hidden="true">✕</span>Aumento de receita<span class="sr"> (deliberadamente não entregue)</span></li><li class="chip">Redução de custos</li><li class="chip">Qualidade do produto</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Escalabilidade<span class="sr"> (entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Inovação<span class="sr"> (entregue)</span></li></ul></div><div class="tier" style="--w:100%"><div class="tier-h"><strong>Requisitos básicos</strong> <span lang="en">Table stakes</span><span class="tier-n">3 de 4</span></div><ul class="chips"><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Atendimento às especificações<span class="sr"> (entregue)</span></li><li class="chip">Preço aceitável</li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Conformidade regulatória<span class="sr"> (entregue)</span></li><li class="chip on"><span class="ico" aria-hidden="true">✓</span>Padrões éticos<span class="sr"> (entregue)</span></li></ul></div></div>
+    <details class="just"><summary>Por que cada elemento — cliente institucional</summary><div class="body"><h4>Valor inspiracional</h4><ul class="why"><li><strong>Responsabilidade social</strong> <span class="en" lang="en">(Social responsibility)</span> — Mobilidade sustentável e segurança dos alunos, pautas do Fundo Verde e da comunidade.</li></ul><h4>Valor individual</h4><ul class="why"><li><strong>Garantia de reputação</strong> <span class="en" lang="en">(Reputational assurance)</span> — Produto declaradamente não oficial, sem uso da marca da UFRJ, com regras legais e de privacidade documentadas.</li></ul><h4>Facilidade de fazer negócios</h4><ul class="why"><li><strong>Informação</strong> <span class="en" lang="en">(Information)</span> — Métricas básicas e demanda agregada por corredor e horário para quem administra os pontos de embarque.</li><li><strong>Estabilidade</strong> <span class="en" lang="en">(Stability)</span> — Uma só base de código e custo de infraestrutura baixo, contra a causa que encerrou o Caronaê.</li><li><strong>Redução de risco</strong> <span class="en" lang="en">(Risk reduction)</span> — Embarque em pontos curados, SOS e diretório com os telefones de segurança do campus, denúncia com prazo de 48 h.</li><li><strong>Flexibilidade</strong> <span class="en" lang="en">(Flexibility)</span> — Funciona só com o e-mail institucional; login CAS/SIGA fica como melhoria se houver convênio.</li></ul><h4>Valor funcional</h4><ul class="why"><li><strong>Escalabilidade</strong> <span class="en" lang="en">(Scalability)</span> — Usa bancos vazios que já circulam, sem frota própria nem motorista contratado.</li><li><strong>Inovação</strong> <span class="en" lang="en">(Innovation)</span> — Caronas recorrentes, trajetos salvos com pedido automático, lista de espera e demanda por corredor.</li></ul><h4>Requisitos básicos</h4><ul class="why"><li><strong>Atendimento às especificações</strong> <span class="en" lang="en">(Meeting specifications)</span> — A DISEG pede pontos de embarque monitorados: toda carona tem uma ponta num ponto do campus curado, com indicação de iluminação.</li><li><strong>Conformidade regulatória</strong> <span class="en" lang="en">(Regulatory compliance)</span> — Carona solidária com teto de contribuição, máximo de 4 passageiros e comprovante de rateio; LGPD com minimização e exclusão de conta.</li><li><strong>Padrões éticos</strong> <span class="en" lang="en">(Ethical standards)</span> — Sem venda de dados, sem anúncios, nenhum recurso de segurança pago; código de conduta no cadastro.</li></ul><h4>Não entrega, de propósito</h4><ul class="why not"><li><strong>Aumento de receita</strong> <span class="en" lang="en">(Improved top line)</span> — A UFRJ é pública e não ganha receita com o app.</li><li><strong>Integração</strong> <span class="en" lang="en">(Integration)</span> — Sem integração com CAS/SIGA no MVP; depende de parceria com a TIC.</li></ul></div></details>
+
+    <p class="src" style="margin-top:24px">Análise completa, com a funcionalidade e a seção da especificação de cada elemento: <a href="https://github.com/lkzppm/UFRJway/blob/main/eel873/proposta-e-valor/README.md">eel873/proposta-e-valor/README.md</a>. Nomes oficiais em inglês: Almquist, Senior e Bloch, “The Elements of Value” (HBR, 2016); Almquist, Cleghorn e Sherer, “The B2B Elements of Value” (HBR, 2018).</p>
+  </div>
+</section>
+
+<section id="equipe" aria-labelledby="equipe-t">
+  <div class="wrap">
+    <div class="eyebrow">Equipe</div>
+    <h2 id="equipe-t">Grupo P</h2>
+    <p class="lead">Alunos de EEL873 — Engenharia de Software, turma 15208, 2026/2, com o Prof. Geraldo Xexéo (COS/UFRJ).</p>
+    <ul class="team">
+      <li><span class="avatar" aria-hidden="true">JM</span><div><strong>Julio Cesar Menescal</strong><span>Grupo P</span></div></li>
+      <li><span class="avatar" aria-hidden="true">EM</span><div><strong>Eduardo Martins</strong><span>Grupo P</span></div></li>
+      <li><span class="avatar" aria-hidden="true">LP</span><div><strong>Lucas Pereira Pacheco de Medeiros</strong><span>Grupo P</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="links" class="alt-bg" aria-labelledby="links-t">
+  <div class="wrap">
+    <div class="eyebrow">Links</div>
+    <h2 id="links-t">Repositório e trabalhos</h2>
+    <ul class="links"><li><a href="https://github.com/lkzppm/UFRJway"><strong>Repositório do projeto</strong><span>Especificação e trabalhos da disciplina</span></a></li><li><a href="https://github.com/lkzppm/UFRJway/blob/main/eel873/proposta-e-valor/README.md"><strong>Proposta e análise de valor</strong><span>O documento desta entrega (.md)</span></a></li><li><a href="https://github.com/lkzppm/UFRJway/blob/main/eel873/proposta-e-valor/proposta-inicial-grupo-p.pdf"><strong>Proposta inicial original</strong><span>PDF entregue em 25/08/2026</span></a></li><li><a href="https://github.com/lkzppm/UFRJway/blob/main/eel873/desejos-moscow/README.md"><strong>Desejos — MoSCoW</strong><span>Priorização dos desejos</span></a></li><li><a href="https://github.com/lkzppm/UFRJway/blob/main/eel873/historias-do-usuario/README.md"><strong>Histórias do usuário</strong><span>Papel, requisito e motivo</span></a></li><li><a href="https://docs.google.com/spreadsheets/d/1NDd0B9fVvSE6UUclrC3XMlhVfflat7feG0TLdciXcMk/edit"><strong>Planilha das histórias</strong><span>Google Sheets: partes interessadas e histórias</span></a></li><li><a href="https://github.com/lkzppm/UFRJway/blob/main/eel873/casos-de-uso/README.md"><strong>Casos de uso</strong><span>Diagrama e narrativas</span></a></li><li><a href="https://github.com/lkzppm/UFRJway/blob/main/spec/04-product-spec.md"><strong>Especificação do produto</strong><span>Princípios, personas, escopo do MVP e fluxos</span></a></li></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-horizontal-negative.svg" alt="UFRJway" width="94" height="34">
+    <p style="margin:0">UFRJway não é um produto oficial da UFRJ. Grupo P · EEL873 · 2026/2 · <a href="https://github.com/lkzppm/UFRJway">Repositório</a></p>
+  </div>
+</footer>
+</body>
+</html>
