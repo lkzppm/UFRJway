@@ -20,7 +20,7 @@ O UFRJway é um app de carona para a comunidade da UFRJ. Quem já vai de carro p
 
 ## Trabalhos da disciplina
 
-**Relatório final consolidado:** [EEL873_2026-2_Relatorio-Final-UFRJway.pdf](eel873/EEL873_2026-2_Relatorio-Final-UFRJway.pdf)
+**Trabalho final (Proposta de Desenvolvimento, PDF):** [EEL873_2026-2_Proposta-de-Desenvolvimento-UFRJway.pdf](eel873/EEL873_2026-2_Proposta-de-Desenvolvimento-UFRJway.pdf) · índice das 7 tarefas: [`eel873/`](eel873/README.md)
 
 | Trabalho | Onde está |
 |---|---|
