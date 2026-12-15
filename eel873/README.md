@@ -13,6 +13,10 @@ O **UFRJway** é um app de carona para a comunidade da UFRJ: quem já vai de car
 | Página do projeto (GitHub Pages) | https://lkzppm.github.io/UFRJway/ |
 | Planilha das histórias do usuário (Google Sheets) | https://docs.google.com/spreadsheets/d/1NDd0B9fVvSE6UUclrC3XMlhVfflat7feG0TLdciXcMk/edit |
 
+## Relatório final
+
+[EEL873_2026-2_Relatorio-Final-UFRJway.pdf](EEL873_2026-2_Relatorio-Final-UFRJway.pdf): resumo consolidado de todos os trabalhos do projeto.
+
 ## Trabalhos
 
 | # | Trabalho | Onde está |
