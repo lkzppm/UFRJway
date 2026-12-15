@@ -1,0 +1,116 @@
+---
+/** Como funciona, dos dois lados do carro. Passos conforme os fluxos do MVP (spec/04 §4.2 a §4.5). */
+import Icon from './Icon.astro';
+import Phone from './Phone.astro';
+import p1 from '../assets/telas/passageiro-1.webp';
+import p2 from '../assets/telas/passageiro-2.webp';
+import p3 from '../assets/telas/passageiro-3.webp';
+import m1 from '../assets/telas/motorista-1.webp';
+import m2 from '../assets/telas/motorista-2.webp';
+import m3 from '../assets/telas/motorista-3.webp';
+
+const lados = [
+  {
+    id: 'passageiro',
+    tab: 'Quero carona',
+    passos: [
+      {
+        titulo: 'Ache quem vai pro seu lado',
+        texto: 'Escolha ida (pra UFRJ) ou volta, diga de onde você sai e veja as caronas com horário, ponto de encontro e contribuição.',
+        tela: p1,
+        alt: 'Tela Buscar do app, ida pra UFRJ saindo da Praça Saenz Peña: uma carona da Tijuca até o CT — Bloco A, às 16:20, R$ 3,00 por pessoa.',
+      },
+      {
+        titulo: 'Peça a vaga',
+        texto: 'Mande o pedido com uma mensagem. O motorista aceita ou recusa, e quando aceita o chat da carona abre.',
+        tela: p2,
+        alt: 'Detalhe da carona: ponto de encontro na Tijuca, ponto na UFRJ no CT — Bloco A, R$ 3,00 por pessoa, perfil da motorista com os selos de e-mail UFRJ e motorista verificados, e o botão Pedir vaga.',
+      },
+      {
+        titulo: 'Encontre no ponto e divida o custo',
+        texto: 'Combine pelo chat, confirme presença e pague a contribuição por Pix direto pro motorista, com o copia e cola que o app gera.',
+        tela: p3,
+        alt: 'Chat da carona: a motorista e um passageiro combinam o ponto de encontro; no topo, os botões de compartilhar viagem e SOS.',
+      },
+    ],
+    nota: {
+      icon: 'bell',
+      texto: 'Não achou carona no seu horário? Salve o trajeto e o app avisa quando alguém publicar uma que serve. Em carona lotada, dá pra entrar na lista de espera.',
+    },
+  },
+  {
+    id: 'motorista',
+    tab: 'Vou dirigir',
+    passos: [
+      {
+        titulo: 'Publique a carona que você já faz',
+        texto: 'Ida ou volta, ponto na UFRJ, ponto de encontro e horário. Faz o trajeto toda semana? Marque recorrente e escolha os dias.',
+        tela: m1,
+        alt: 'Oferecer carona, Quando você sai?: carona recorrente às segundas, quartas e sextas até 19/12/2026, saída às 16:15.',
+      },
+      {
+        titulo: 'O app sugere a contribuição',
+        texto: 'Ele calcula a gasolina e os pedágios e divide com quem vai junto, com teto. Você pode baixar o valor ou oferecer de graça.',
+        tela: m2,
+        alt: 'Oferecer carona, vagas e contribuição: 3 vagas, pedágios no caminho e contribuição de R$ 2,00 por pessoa, com o teto marcado na barra.',
+      },
+      {
+        titulo: 'Aceite quem vai com você',
+        texto: 'Os pedidos chegam com perfil e mensagem; você aceita ou recusa com um toque. A contribuição vai por Pix direto pra você, fora do app.',
+        tela: m3,
+        alt: 'Minhas caronas como motorista: o pedido de uma passageira com os botões Aceitar e Recusar.',
+      },
+    ],
+    nota: {
+      icon: 'verified',
+      texto: 'Antes da primeira carona: cadastre o carro e mande CNH-e, CRLV-e e uma selfie pra análise. Aprovado, seu perfil ganha o selo de motorista verificado.',
+    },
+  },
+] as const;
+---
+
+<section id="como-funciona" class="section section--surface">
+  <div class="wrap">
+    <header class="section-head section-head--center reveal">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Três passos, dos dois lados do carro.</h2>
+      <p class="lead lead--muted">Toda carona tem uma ponta num campus da UFRJ: é ida ou é volta. O resto é combinar com quem vai junto.</p>
+    </header>
+
+    <div class="tabs como reveal">
+      {lados.map((l, i) => <input class="seg-radio" type="radio" name="como" id={'como-' + l.id} checked={i === 0} />)}
+      <div class="seg" style="--count:2">
+        {lados.map((l) => <label for={'como-' + l.id}>{l.tab}</label>)}
+      </div>
+      <div class="tab-panels">
+        {
+          lados.map((l) => (
+            <div class="tab-panel">
+              <div class="steps-scroll" tabindex="0" role="group" aria-label={'Passos pra quem ' + (l.id === 'passageiro' ? 'quer carona' : 'vai dirigir')}>
+                <ol class="steps">
+                  {l.passos.map((s, j) => (
+                    <li class="step">
+                      <span class="step-num" aria-hidden="true">
+                        {j + 1}
+                      </span>
+                      <Phone src={s.tela} alt={s.alt} sizes="(min-width: 900px) 250px, 210px" />
+                      <div class="step-copy">
+                        <h3>{s.titulo}</h3>
+                        <p>{s.texto}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <p class="note">
+                <Icon name={l.nota.icon} size={22} />
+                <span>{l.nota.texto}</span>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="fine como-fine">Telas do app com dados fictícios de demonstração.</p>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+---
+/** Autoria (Grupo P) e os quatro trabalhos da disciplina, com os links da entrega. */
+import Icon from './Icon.astro';
+import { EQUIPE, PLANILHA, REPO, TRABALHOS } from '../data/site';
+---
+
+<section id="equipe" class="section">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Equipe</p>
+      <h2>Feito pelo Grupo P.</h2>
+      <p class="lead lead--muted">
+        O UFRJway é o projeto do grupo na disciplina EEL873 — Engenharia de Software, do Prof. Geraldo Xexéo, na Escola Politécnica da UFRJ, em 2026/2.
+      </p>
+    </header>
+
+    <ul class="equipe">
+      {
+        EQUIPE.map((m, i) => (
+          <li class="membro reveal" style={'--d:' + i}>
+            <span class="membro-avatar" aria-hidden="true">
+              {m.iniciais}
+            </span>
+            <h3>{m.nome}</h3>
+            <p>
+              Caso de uso descrito:
+              <a class="link" href={m.href}>
+                {m.uc}
+              </a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="subhead reveal">
+      <h3>Os trabalhos da disciplina.</h3>
+      <p>Tudo fica no repositório público do projeto, junto com a especificação completa do produto.</p>
+    </div>
+    <ol class="trabalhos">
+      {
+        TRABALHOS.map((t, i) => (
+          <li class="reveal" style={'--d:' + i}>
+            <a class="trabalho" href={t.href}>
+              <span class="trabalho-n" aria-hidden="true">
+                {t.n}
+              </span>
+              <span class="trabalho-txt">
+                <strong>{t.titulo}</strong>
+                <span>{t.resumo}</span>
+              </span>
+              <Icon name="arrow" size={20} class="icon--go" />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="equipe-cta reveal">
+      <a class="btn btn--primary" href={REPO}>
+        <Icon name="github" size={20} />
+        Repositório no GitHub
+      </a>
+      <a class="btn btn--quiet" href={PLANILHA}>
+        <Icon name="table" size={20} />
+        Planilha das histórias do usuário
+      </a>
+    </div>
+  </div>
+</section>

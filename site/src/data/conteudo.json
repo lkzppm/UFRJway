@@ -1,0 +1,399 @@
+{
+  "fonte": "https://github.com/lkzppm/UFRJway/blob/main/eel873/proposta-e-valor/README.md",
+  "proposta": {
+    "titulo": "DESCRIÇÃO – Software para Caronas Universitárias",
+    "grupo": "Grupo P (Julio Cesar Menescal, Eduardo Martins e Lucas Pacheco)",
+    "paragrafos": [
+      "Atualmente, muitos estudantes universitários se deslocam diariamente para a universidade utilizando veículos próprios, enquanto outros dependem de transporte público, aplicativos de transporte ou caronas de colegas. A oferta e a procura por caronas geralmente ocorre de maneira informal, principalmente por meio de grupos de mensagens. Apesar de facilitarem o contato entre os alunos, a grande quantidade de mensagens faz com que ofertas e pedidos de carona sejam facilmente perdidos entre outras conversas, dificultando o encontro entre pessoas com trajetos e horários compatíveis.",
+      "Além da falta de organização, esse modelo apresenta questões relacionadas à segurança. Em grupos de mensagens, nem sempre é possível saber claramente quem está oferecendo ou solicitando uma carona e se a pessoa realmente pertence à comunidade universitária. No sistema proposto, motoristas e passageiros deverão possuir cadastro e identificação, permitindo saber previamente com quem irão compartilhar a viagem. O histórico de caronas e as avaliações de outros usuários também poderão fornecer maior confiança aos participantes.",
+      "Existe ainda uma barreira social, principalmente para estudantes recém-ingressados que ainda conhecem poucas pessoas e podem se sentir desconfortáveis em pedir carona publicamente em um grupo. Com uma plataforma própria, será possível consultar as ofertas existentes e solicitar uma vaga diretamente pelo sistema.",
+      "A proposta é, portanto, centralizar e organizar o compartilhamento de caronas entre membros da comunidade universitária. O motorista poderá informar origem, destino, data, horário e quantidade de vagas disponíveis. Os passageiros poderão pesquisar caronas compatíveis e solicitar uma vaga, cabendo ao motorista aceitar ou recusar a solicitação. O número de vagas será atualizado conforme as confirmações, e os participantes poderão cancelar sua participação antes da viagem.",
+      "Após a realização da carona, motoristas e passageiros poderão avaliar a experiência, contribuindo para a construção de um histórico dos usuários. Dessa forma, pretende-se substituir ou complementar a organização informal dos grupos de mensagens por um ambiente centralizado para ofertar, encontrar e solicitar caronas, tornando o processo mais organizado, acessível e seguro."
+    ]
+  },
+  "evolucao": [
+    {
+      "antes": "\"cadastro e identificação\"",
+      "depois": "Cadastro só com e-mail institucional (<code>@ufrj.br</code> ou <code>*.ufrj.br</code>) e código de uso único (OTP); selo \"Motorista verificado\" após revisão manual de CNH-e, CRLV-e e selfie"
+    },
+    {
+      "antes": "motorista informa \"origem, destino, data, horário e quantidade de vagas\"",
+      "depois": "Toda carona tem uma ponta num campus: <strong>Ida</strong> (pra UFRJ) ou <strong>Volta</strong> (da UFRJ), ponto do campus + bairro ou endereço, horário com tolerância, de 1 a 4 vagas, e opção <strong>recorrente</strong> (os mesmos dias da semana até uma data final; o padrão é o fim do período)"
+    },
+    {
+      "antes": "\"pesquisar caronas compatíveis\"",
+      "depois": "Busca por sentido, bairro/endereço e dia, com filtros \"só mulheres\" e \"só motorista verificado\"; <strong>trajetos salvos</strong> com aviso (\"Avise-me\") e pedido automático opcional; <strong>lista de espera</strong> em carona lotada"
+    },
+    {
+      "antes": "\"cabendo ao motorista aceitar ou recusar\"",
+      "depois": "Mantido (consentimento dos dois lados). Nome completo, placa, WhatsApp, chave Pix e chat só abrem depois da vaga confirmada"
+    },
+    {
+      "antes": "(não tratava de dinheiro)",
+      "depois": "<strong>Contribuição pros custos</strong> calculada pelo app e limitada ao custo real dividido pelos ocupantes; pagamento por Pix copia-e-cola direto ao motorista, fora do app; \"Ver a conta\" e comprovante de rateio"
+    },
+    {
+      "antes": "\"questões relacionadas à segurança\"",
+      "depois": "Conjunto de segurança no MVP: carona só para mulheres, compartilhar viagem com contato de confiança, SOS, \"Acompanhar ao vivo\" (posição do motorista só durante a carona, com o app aberto), denúncia e bloqueio, código de conduta"
+    },
+    {
+      "antes": "\"participantes poderão cancelar\"",
+      "depois": "Regras de confiabilidade visíveis: cancelamento grátis até 2 h antes; depois disso conta \"cancelamento tardio\"; não aparecer conta \"falta\"; 3 faltas suspendem a conta. Sem multa em dinheiro"
+    },
+    {
+      "antes": "\"avaliar a experiência\"",
+      "depois": "Avaliação mútua de 1 a 5, separada por papel (como motorista e como passageiro), mostrada a partir de 3 avaliações; selos (e-mail verificado, motorista verificado, caronas concluídas)"
+    }
+  ],
+  "b2c": {
+    "passageiro": {
+      "quem": "Quem é: estudante, servidor ou docente da UFRJ que vai ao campus (ou volta dele) sem carro, ou que prefere não usar o próprio. Na planilha de partes interessadas (T1) corresponde a \"Passageiro Estudante\" e \"Servidores/Docentes\". Personas da spec: Caio (Letras, mora em Nova Iguaçu, ônibus longo e cansativo) e Luana (mestrado no CCS, sai depois das aulas das 21h e prefere carona só com mulheres).",
+      "niveis": {
+        "funcional": [
+          {
+            "key": "saves-time",
+            "pt": "Economiza tempo",
+            "en": "Saves time",
+            "why": "O passageiro não precisa ler dezenas de mensagens de grupo para achar uma carona compatível (o problema central da proposta). A busca já filtra por sentido, bairro e dia, e o trajeto salvo avisa quando aparece uma carona que serve.",
+            "feat": "Buscar carona (§4.4), trajetos salvos e \"Avise-me\" (§4.8), \"Pedir de novo\" (§4.9)",
+            "hipotese": false
+          },
+          {
+            "key": "reduces-cost",
+            "pt": "Reduz custo",
+            "en": "Reduces cost",
+            "why": "A contribuição é limitada ao custo real da viagem dividido pelos ocupantes, com o motorista pagando a parte dele; o motorista pode até oferecer \"Grátis\". Não há taxa no MVP.",
+            "feat": "Contribuição calculada com teto e \"Ver a conta\" (§4.3, §4.4; spec/05 §3)",
+            "hipotese": false
+          },
+          {
+            "key": "reduces-risk",
+            "pt": "Reduz risco",
+            "en": "Reduces risk",
+            "why": "Só entra quem tem e-mail da UFRJ; o motorista pode ter o selo de verificado (CNH-e, CRLV-e e selfie revisados). Quem quer pode filtrar \"só motorista verificado\". A proposta já apontava que, no grupo, \"nem sempre é possível saber [...] se a pessoa realmente pertence à comunidade universitária\".",
+            "feat": "Cadastro com e-mail institucional (§4.1), verificação do motorista (§4.2), filtros (§4.4)",
+            "hipotese": false
+          },
+          {
+            "key": "connects",
+            "pt": "Conecta",
+            "en": "Connects",
+            "why": "Liga quem tem banco vazio a quem faz o mesmo trajeto. A spec/01 §4 registra cerca de 1,4 ocupante por carro nos centros do Fundão (dados de 2016): os bancos vazios já existem, falta o encontro.",
+            "feat": "Publicar carona + buscar carona + pedido de vaga (§4.3, §4.4)",
+            "hipotese": false
+          },
+          {
+            "key": "avoids-hassles",
+            "pt": "Evita aborrecimentos",
+            "en": "Avoids hassles",
+            "why": "Some a negociação constrangedora de dinheiro (o valor sugerido e a conta são do app) e o \"ainda tem vaga?\" no grupo: carona lotada vai para o fim da lista com fila de espera.",
+            "feat": "\"Ver a conta\", Pix copia-e-cola, lista de espera (§4.4)",
+            "hipotese": false
+          },
+          {
+            "key": "informs",
+            "pt": "Informa",
+            "en": "Informs",
+            "why": "Antes de pedir a vaga, o passageiro vê quem é o motorista (primeiro nome, unidade, selos, nota como motorista, caronas concluídas, faltas do período) e as regras de cancelamento. No dia, vê onde o carro está e quanto falta.",
+            "feat": "Card e detalhe da carona, perfil público (§4.4, §4.10), \"Acompanhar ao vivo\" (§4.5)",
+            "hipotese": false
+          }
+        ],
+        "emocional": [
+          {
+            "key": "reduces-anxiety",
+            "pt": "Reduz ansiedade",
+            "en": "Reduces anxiety",
+            "why": "É o valor emocional mais forte para o passageiro, principalmente à noite. Saber com quem vai, poder escolher carona só com mulheres, mandar a viagem para alguém de confiança e ter o SOS à mão reduzem a preocupação de entrar no carro de um desconhecido.",
+            "feat": "Carona só para mulheres, compartilhar viagem, SOS, \"Acompanhar ao vivo\", denúncia e bloqueio (§3, §4.5, §4.7)",
+            "hipotese": false
+          },
+          {
+            "key": "provides-access",
+            "pt": "Fornece acesso",
+            "en": "Provides access",
+            "why": "Dá acesso a uma opção de transporte onde o transporte público é fraco: a spec/01 §5 descreve o serviço de ônibus do Fundão como muito irregular depois das 20h e os ônibus Intercampi com poucas partidas por dia. A carona recorrente vira uma opção fixa na semana.",
+            "feat": "Caronas recorrentes (§4.3), trajetos salvos (§4.8)",
+            "hipotese": false
+          },
+          {
+            "key": "wellness",
+            "pt": "Bem-estar",
+            "en": "Wellness",
+            "why": "Trocar uma viagem longa de ônibus por uma carona tende a reduzir o cansaço do deslocamento (persona Caio, que \"chega exausto\"). <strong>Hipótese</strong>: o efeito ainda não foi medido com usuários.",
+            "feat": "Buscar carona e caronas recorrentes (§4.3, §4.4)",
+            "hipotese": true
+          }
+        ],
+        "muda-a-vida": [
+          {
+            "key": "affiliation-and-belonging",
+            "pt": "Associação/Pertencimento",
+            "en": "Affiliation and belonging",
+            "why": "A proposta original aponta a \"barreira social\" do calouro que conhece pouca gente e tem vergonha de pedir carona em público. No UFRJway o pedido é individual e direto ao motorista, dentro de uma comunidade fechada à UFRJ, com unidade e papel visíveis no perfil. Pedir carona deixa de ser exposição e vira parte da vida no campus.",
+            "feat": "Comunidade restrita a <code>*.ufrj.br</code> (§4.1), pedido de vaga com mensagem opcional (§4.4), perfil público (§4.10)",
+            "hipotese": false
+          }
+        ],
+        "impacto-social": [
+          {
+            "key": "self-transcendence",
+            "pt": "Autotranscendência",
+            "en": "Self-transcendence",
+            "why": "Ao ocupar um banco que iria vazio, o passageiro participa de algo maior que a própria viagem: menos carros com uma pessoa só no acesso a uma ilha com poucas vias de entrada (spec/01 §1). A redução de tráfego é um interesse registrado na T1 (Moradores da Vila Residencial). <strong>Hipótese</strong>: o efeito agregado depende da adesão.",
+            "feat": "Todo o fluxo de carona compartilhada",
+            "hipotese": true
+          }
+        ]
+      },
+      "nao": [
+        {
+          "key": "rewards-me",
+          "pt": "Recompensa",
+          "en": "Rewards me",
+          "segmento": "Motorista e passageiro",
+          "why": "Não há pontos, bônus nem programa de fidelidade. Para o motorista seria remuneração disfarçada: bônus em dinheiro, vale-combustível e pontos resgatáveis estão vetados na proposta de modelo de negócio (spec/14 §2, invariante 3). Os selos são reputação, não prêmio."
+        },
+        {
+          "key": "integrates",
+          "pt": "Integra",
+          "en": "Integrates",
+          "segmento": "Passageiro",
+          "why": "Juntar a carona com o resto do deslocamento (próximo BRT, ônibus ou Intercampi a partir do ponto do campus) está planejado, mas é <em>Should have</em> da v1.1, fora do MVP (spec/04 §3). Até lá não afirmamos esse valor."
+        }
+      ]
+    },
+    "motorista": {
+      "quem": "Quem é: membro da comunidade UFRJ que já dirige até um campus e tem vagas livres. Na T1, \"Motorista Estudante\" e \"Servidores/Docentes\". Personas da spec: Bia (Engenharia/CT, sai às 18:10 três vezes por semana, \"odeia spam de WhatsApp\") e Prof. Marcos (COPPE, atravessa a Ponte todo dia, levaria alunos mas não quer organizar nada).",
+      "niveis": {
+        "funcional": [
+          {
+            "key": "reduces-cost",
+            "pt": "Reduz custo",
+            "en": "Reduces cost",
+            "why": "O rateio cobre parte do combustível e dos pedágios de uma viagem que o motorista faria de qualquer jeito. É <strong>redução de custo</strong>, não renda: o motorista sempre paga a parte dele.",
+            "feat": "Contribuição sugerida com teto (§4.3; spec/05 §3)",
+            "hipotese": false
+          },
+          {
+            "key": "reduces-effort",
+            "pt": "Reduz esforço",
+            "en": "Reduces effort",
+            "why": "Publicar uma vez para o período inteiro: a carona recorrente se repete nos dias escolhidos, e \"Publicar de novo\" refaz uma carona antiga com um toque. O valor sugerido é calculado pelo app. Atende o caso do Prof. Marcos.",
+            "feat": "Carona recorrente (§4.3), \"Publicar de novo\" (§4.9)",
+            "hipotese": false
+          },
+          {
+            "key": "organizes",
+            "pt": "Organiza",
+            "en": "Organizes",
+            "why": "Os pedidos chegam num só lugar, com aceitar/recusar; as vagas se atualizam sozinhas e a carona fecha quando lota; a fila de espera preenche vaga liberada. Substitui o controle de cabeça em várias conversas.",
+            "feat": "Pedido → aceitar/recusar, lista de espera, \"Minhas caronas\" (§4.4, §4.9)",
+            "hipotese": false
+          },
+          {
+            "key": "avoids-hassles",
+            "pt": "Evita aborrecimentos",
+            "en": "Avoids hassles",
+            "why": "Sem spam de grupo e sem a \"conversa constrangedora sobre dinheiro\" (persona Bia): o valor vem calculado, o passageiro paga por Pix copia-e-cola e marca \"paguei\"; o motorista marca \"recebi\".",
+            "feat": "Pix copia-e-cola, \"paguei\"/\"recebi\" (§3)",
+            "hipotese": false
+          },
+          {
+            "key": "reduces-risk",
+            "pt": "Reduz risco",
+            "en": "Reduces risk",
+            "why": "Passageiros também são da UFRJ, têm nota como passageiro e contadores de faltas visíveis antes do aceite. O comprovante de rateio documenta que o valor é divisão de custo, o que importa nos trechos intermunicipais (spec/05 §1).",
+            "feat": "Cartão do pedido com nota e contadores (§4.4, §4.6), comprovante de rateio (§3)",
+            "hipotese": false
+          },
+          {
+            "key": "informs",
+            "pt": "Informa",
+            "en": "Informs",
+            "why": "O quadro de demanda mostra quantas pessoas salvaram trajetos em cada corredor e horário: o motorista sabe se vale a pena publicar antes de publicar.",
+            "feat": "Demanda por corredor (§3, §4.4)",
+            "hipotese": false
+          }
+        ],
+        "emocional": [
+          {
+            "key": "reduces-anxiety",
+            "pt": "Reduz ansiedade",
+            "en": "Reduces anxiety",
+            "why": "O motorista escolhe quem leva (consentimento dos dois lados), a chave Pix e a placa só aparecem para quem teve a vaga confirmada, e há denúncia e bloqueio. As regras de cancelamento e falta valem para os dois lados e aparecem na hora da decisão.",
+            "feat": "Aceitar/recusar, portão de contato (§4.4; spec/05 §6.5), regras visíveis (§4.6)",
+            "hipotese": false
+          },
+          {
+            "key": "badge-value",
+            "pt": "Valor de distintivo",
+            "en": "Badge value",
+            "why": "Os selos \"Motorista verificado\", \"N caronas\" e \"0 faltas\" mostram reputação construída dentro da comunidade, e é por eles que os passageiros escolhem.",
+            "feat": "Selos e avaliação por papel (§3, §5)",
+            "hipotese": false
+          }
+        ],
+        "muda-a-vida": [
+          {
+            "key": "affiliation-and-belonging",
+            "pt": "Associação/Pertencimento",
+            "en": "Affiliation and belonging",
+            "why": "O motorista passa a fazer parte de uma rede de colegas que se ajudam no deslocamento; o perfil mostra unidade e papel e a carona recorrente cria um grupo fixo de colegas de trajeto.",
+            "feat": "Perfil com papel e unidade (§4.1), carona recorrente (§4.3), chat da carona (§3)",
+            "hipotese": false
+          }
+        ],
+        "impacto-social": [
+          {
+            "key": "self-transcendence",
+            "pt": "Autotranscendência",
+            "en": "Self-transcendence",
+            "why": "É o motivo de quem dá carona sem precisar do dinheiro: ajudar um colega que mora longe ou sai tarde, a ponto de oferecer de graça. O app aceita contribuição \"Grátis\" justamente para esse motorista.",
+            "feat": "Contribuição \"Grátis\" (§4.3), publicar carona",
+            "hipotese": false
+          }
+        ]
+      },
+      "nao": [
+        {
+          "key": "makes-money",
+          "pt": "Gera dinheiro",
+          "en": "Makes money",
+          "segmento": "Motorista",
+          "why": "O UFRJway é carona solidária, não transporte remunerado. A contribuição por passageiro é limitada ao custo real dividido pelos ocupantes e o motorista sempre paga a parte dele (spec/05 §1 e §3). Prometer renda empurraria o produto para a linha do transporte remunerado de passageiros, regulado por SMTR e DETRO-RJ (partes interessadas da T1). Por isso o app nunca usa \"ganhos\", \"corrida\" ou \"tarifa\"."
+        },
+        {
+          "key": "rewards-me",
+          "pt": "Recompensa",
+          "en": "Rewards me",
+          "segmento": "Motorista e passageiro",
+          "why": "Não há pontos, bônus nem programa de fidelidade. Para o motorista seria remuneração disfarçada: bônus em dinheiro, vale-combustível e pontos resgatáveis estão vetados na proposta de modelo de negócio (spec/14 §2, invariante 3). Os selos são reputação, não prêmio."
+        }
+      ]
+    }
+  },
+  "b2b": {
+    "aviso": "<strong>Atenção: o B2B aqui é hipótese de modelo.</strong> O MVP do UFRJway é <strong>B2C</strong>: atende Passageiro e Motorista e não tem cliente institucional nem convênio assinado. A análise abaixo descreve o valor que o UFRJway <strong>ofereceria</strong> a uma instituição que o apoiasse, para orientar a conversa com essas partes interessadas. Nada aqui sugere endosso da UFRJ, que é uma restrição registrada na T1 (Reitoria: \"proibido sugerir endosso da UFRJ sem convênio assinado\").",
+    "clientes": [
+      "<strong>UFRJ — Prefeitura Universitária e DISEG</strong>, com a <strong>Reitoria</strong> como instância que assinaria qualquer convênio. Na T1, a Prefeitura quer \"controle sobre as vias e os pontos físicos de ônibus/embarque no campus\", e a DISEG quer \"pontos de embarque monitorados\" para \"remover alunos de áreas de risco internas\". Forma plausível: projeto de extensão ou convênio, como a spec/02 §3 recomenda.",
+      "<strong>Fundo Verde</strong>, como financiador. A T1 registra que ele pode \"prover financiamento / viabilidade\" e que o Caronaê anterior \"morreu por falta de dinheiro de servidor\". A spec/01 §7 registra que o conselho do Fundo Verde foi reativado em fev/2026 citando o Caronaê."
+    ],
+    "niveis": {
+      "basicos": [
+        {
+          "key": "regulatory-compliance",
+          "pt": "Conformidade regulatória",
+          "en": "Regulatory compliance",
+          "why": "Nenhuma instância da UFRJ apoiaria um app que exponha a universidade a problema legal. Dois riscos pesam: virar transporte remunerado e tratar dados pessoais sem base legal.",
+          "feat": "Linha da carona solidária com teto de contribuição, máximo de 4 passageiros, sem comissão e comprovante de rateio (spec/05 §1, §3); LGPD com minimização, retenção definida e exclusão de conta no app (spec/05 §4)",
+          "hipotese": false
+        },
+        {
+          "key": "ethical-standards",
+          "pt": "Padrões éticos",
+          "en": "Ethical standards",
+          "why": "O cliente precisa confiar que o parceiro não vai explorar a comunidade.",
+          "feat": "Sem venda de dados, sem anúncios e nenhum recurso de segurança pago (spec/14 §3, rejeitados); código de conduta aceito no cadastro (spec/04 §4.1)",
+          "hipotese": false
+        },
+        {
+          "key": "meeting-specifications",
+          "pt": "Atendimento às especificações",
+          "en": "Meeting specifications",
+          "why": "A necessidade da DISEG na T1 é concreta: pontos de embarque monitorados.",
+          "feat": "Pontos de encontro no campus curados e administráveis, com campo \"iluminado\" e foto (spec/04 §5); toda carona tem uma ponta num ponto do campus (spec/04 §1)",
+          "hipotese": false
+        }
+      ],
+      "funcional": [
+        {
+          "key": "scalability",
+          "pt": "Escalabilidade",
+          "en": "Scalability",
+          "why": "Ampliar a oferta de transporte ao Fundão por ônibus exige mais veículos e mais operação. A carona usa uma capacidade que já circula: a spec/01 §4 estima cerca de 10 mil carros por dia nos centros principais, com 1,4 ocupante por carro (dados de 2016).",
+          "feat": "Software que escala com o número de usuários, sem frota própria nem motorista contratado (spec/04 §1, princípio 1)",
+          "hipotese": false
+        },
+        {
+          "key": "innovation",
+          "pt": "Inovação",
+          "en": "Innovation",
+          "why": "Um financiador como o Fundo Verde apoia projetos novos de mobilidade e sustentabilidade, não a manutenção de algo que já existe.",
+          "feat": "Caronas recorrentes, trajetos salvos com pedido automático, lista de espera e demanda por corredor (spec/04 §3), recursos que o Caronaê não tinha (spec/12 §2)",
+          "hipotese": false
+        }
+      ],
+      "facilidade": [
+        {
+          "key": "risk-reduction",
+          "pt": "Redução de risco",
+          "en": "Risk reduction",
+          "why": "É o que a DISEG busca: menos gente esperando carona em lugar inseguro e um canal para incidentes.",
+          "feat": "Embarque em pontos curados, SOS (190) e diretório de emergência com os telefones de segurança do campus (spec/02 §6), denúncia com prazo de 48 h (spec/04 §4.7)",
+          "hipotese": false
+        },
+        {
+          "key": "flexibility",
+          "pt": "Flexibilidade",
+          "en": "Flexibility",
+          "why": "A UFRJ não precisa integrar nada para o app funcionar, nem se comprometer de saída. O Caronaê dependia de um acesso interno ao SIGA (spec/12 §2).",
+          "feat": "Funciona no primeiro dia só com o e-mail institucional (nível A); login CAS/SIGA fica como melhoria se houver convênio (spec/02 §1)",
+          "hipotese": false
+        },
+        {
+          "key": "stability",
+          "pt": "Estabilidade",
+          "en": "Stability",
+          "why": "O financiador quer que o projeto sobreviva à formatura dos fundadores. A causa da morte do Caronaê foi o custo de servidor e de lojas de app (spec/12 §1).",
+          "feat": "Uma só base de código, piso de infraestrutura de cerca de US$ 46/mês (spec/14 §6), operação documentada e fácil de passar adiante (spec/04 §1, princípio 6)",
+          "hipotese": false
+        },
+        {
+          "key": "information",
+          "pt": "Informação",
+          "en": "Information",
+          "why": "A Prefeitura administra vias e pontos de embarque; saber onde há demanda ajuda a decidir onde investir.",
+          "feat": "Métricas básicas no painel de administração e contagem de demanda por corredor e horário, só agregada (spec/04 §3, §4.4)",
+          "hipotese": false
+        }
+      ],
+      "individual": [
+        {
+          "key": "reputational-assurance",
+          "pt": "Garantia de reputação",
+          "en": "Reputational assurance",
+          "why": "O gestor que apoia o projeto põe o próprio nome nele. A preocupação da Reitoria na T1 (\"blindagem jurídica\") é exatamente esta.",
+          "feat": "Produto declaradamente não oficial, sem uso da marca da UFRJ (docs/brand/README.md), regras legais e de privacidade documentadas (spec/05)",
+          "hipotese": false
+        }
+      ],
+      "inspiracional": [
+        {
+          "key": "social-responsibility",
+          "pt": "Responsabilidade social",
+          "en": "Social responsibility",
+          "why": "Mobilidade sustentável e segurança dos alunos são pautas do Fundo Verde e da comunidade (T1: Servidores/Docentes, \"opção alternativa de mobilidade sustentável para o campus\").",
+          "feat": "Mais pessoas por carro, carona só para mulheres, ajuda a quem mora longe (o mesmo impacto social da pirâmide B2C, visto pela instituição)",
+          "hipotese": false
+        }
+      ]
+    },
+    "nao": [
+      {
+        "key": "improved-top-line",
+        "pt": "Aumento de receita",
+        "en": "Improved top line",
+        "why": "A UFRJ é uma instituição pública e não ganha receita com o app."
+      },
+      {
+        "key": "integration",
+        "pt": "Integração",
+        "en": "Integration",
+        "why": "No MVP não há integração com sistemas da UFRJ (CAS, SIGA). Ela depende de parceria com a TIC e está em <em>Later</em> (spec/04 §3; spec/02 §3)."
+      }
+    ],
+    "outra": "Outra hipótese de cliente B2B, registrada no modelo de negócio (spec/14 §3) e fora desta análise: programas pagos por empregadores para os próprios funcionários. Esse modelo ainda é proposta, sem aprovação."
+  },
+  "leitura": "A leitura geral: o UFRJway concentra valor na base funcional (tempo, custo, risco, organização) e no emocional <strong>Reduz ansiedade</strong>, que é o que diferencia o app do grupo de mensagens. O valor de topo (pertencimento e autotranscendência) vem do recorte de comunidade fechada à UFRJ. O \"não entregamos <strong>Gera dinheiro</strong>\" é uma escolha de projeto, não uma lacuna."
+}

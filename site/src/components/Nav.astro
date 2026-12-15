@@ -1,0 +1,49 @@
+---
+/** Barra flutuante: marca, seções (em telas largas), tema e repositório. Em telas estreitas, as seções abrem num <details>. */
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { REPO, SECOES } from '../data/site';
+---
+
+<nav class="nav" aria-label="Seções da página">
+  <div class="nav-bar">
+    <a class="nav-brand" href="#topo" aria-label="UFRJway, início">
+      <Brand id="nav-logo" />
+    </a>
+    <ul class="nav-links">
+      {
+        SECOES.map((s) => (
+          <li>
+            <a class="nav-link" href={'#' + s.id} data-nav={s.id}>
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="Tema escuro" aria-pressed="false">
+        <Icon name="sun" size={22} class="icon--sun" />
+        <Icon name="moon" size={22} class="icon--moon" />
+      </button>
+      <a class="icon-btn" href={REPO} aria-label="Repositório do UFRJway no GitHub">
+        <Icon name="github" size={22} />
+      </a>
+      <details class="nav-menu" data-nav-menu>
+        <summary class="icon-btn" aria-label="Seções">
+          <Icon name="menu" size={22} class="icon--menu" />
+          <Icon name="close" size={22} class="icon--close" />
+        </summary>
+        <ul class="nav-sheet">
+          {
+            SECOES.map((s) => (
+              <li>
+                <a href={'#' + s.id}>{s.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </div>
+  </div>
+</nav>

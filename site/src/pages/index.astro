@@ -1,0 +1,36 @@
+---
+/**
+ * Página do projeto UFRJway (pt-BR), entrega de EEL873: proposta inicial informal e análise de valor
+ * pelas pirâmides B2C e B2B. O conteúdo vem do branch main (eel873/ e spec/); nada aqui é dado novo.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Problema from '../components/Problema.astro';
+import Como from '../components/Como.astro';
+import Rateio from '../components/Rateio.astro';
+import Seguranca from '../components/Seguranca.astro';
+import Proposta from '../components/Proposta.astro';
+import Valor from '../components/Valor.astro';
+import Equipe from '../components/Equipe.astro';
+import Rodape from '../components/Rodape.astro';
+
+const title = 'UFRJway: carona entre gente da UFRJ';
+const description =
+  'Quem já vai pro campus oferece o banco vazio; quem precisa pede a vaga e divide a gasolina e o pedágio. Só com e-mail da UFRJ. Projeto do Grupo P em EEL873.';
+---
+
+<Base title={title} description={description}>
+  <Nav />
+  <Hero />
+  <main id="conteudo">
+    <Problema />
+    <Como />
+    <Rateio />
+    <Seguranca />
+    <Proposta />
+    <Valor />
+    <Equipe />
+  </main>
+  <Rodape />
+</Base>

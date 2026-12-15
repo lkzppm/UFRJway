@@ -1,0 +1,66 @@
+---
+/**
+ * A proposta inicial informal (25/08/2026), literal: o texto vem de conteudo.json, extraído sem edição
+ * de eel873/proposta-e-valor/README.md. Em seguida, como cada trecho virou escopo do MVP.
+ */
+import Icon from './Icon.astro';
+import { conteudo } from '../data/valor';
+import { PDF_PROPOSTA, SPEC } from '../data/site';
+
+const { proposta, evolucao } = conteudo;
+---
+
+<section id="proposta" class="section">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Proposta inicial informal</p>
+      <h2>Tudo começou com este texto.</h2>
+      <p class="lead lead--muted">
+        É a proposta que o grupo entregou em 25 de agosto de 2026, quando o projeto ainda não tinha nome. A transcrição é fiel: só as quebras de linha
+        do PDF foram juntadas em parágrafos.
+      </p>
+    </header>
+
+    <div class="papel-wrap reveal">
+    <article class="papel" aria-labelledby="papel-title">
+      <header class="papel-head">
+        <span class="papel-data"><Icon name="file" size={18} />Documento original · 25/08/2026</span>
+        <a class="btn btn--quiet btn--sm" href={PDF_PROPOSTA}>
+          Abrir o PDF original
+          <Icon name="external" size={18} />
+        </a>
+      </header>
+      <h3 id="papel-title" class="papel-title">{proposta.titulo}</h3>
+      <p class="papel-grupo">{proposta.grupo}</p>
+      <div class="papel-texto">
+        {proposta.paragrafos.map((p) => <p>{p}</p>)}
+      </div>
+    </article>
+    </div>
+
+    <div class="subhead reveal">
+      <h3>Do papel ao produto.</h3>
+      <p>
+        A proposta virou o UFRJway. O núcleo é o mesmo (publicar, buscar, pedir vaga, aceitar ou recusar, cancelar, avaliar); o que mudou foi o
+        detalhamento, hoje descrito na <a class="link" href={SPEC.produto}>especificação do produto</a>.
+      </p>
+    </div>
+    <ol class="evolucao">
+      {
+        evolucao.map((e, i) => (
+          <li class="evo reveal" style={'--d:' + (i % 2)}>
+            <p class="evo-antes">
+              <span class="evo-rotulo">Na proposta</span>
+              <span set:html={e.antes} />
+            </p>
+            <span class="evo-seta" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+            <p class="evo-depois">
+              <span class="evo-rotulo">No escopo do MVP</span>
+              <span class="prose" set:html={e.depois} />
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

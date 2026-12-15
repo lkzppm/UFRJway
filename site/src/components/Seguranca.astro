@@ -1,0 +1,151 @@
+---
+/** Segurança e privacidade: o conjunto do MVP (spec/04 §3 e §4.5 a §4.7; spec/05 §4 e §5). */
+import Icon from './Icon.astro';
+import Phone from './Phone.astro';
+import tela from '../assets/telas/seguranca.webp';
+import { fonte } from '../data/site';
+
+const itens = [
+  {
+    icon: 'mail',
+    titulo: 'Só gente da UFRJ',
+    texto: 'Só entra quem tem e-mail @ufrj.br, ou de uma unidade, e 18 anos ou mais.',
+  },
+  {
+    icon: 'verified',
+    titulo: 'Motorista verificado',
+    texto: 'Quem dirige manda CNH-e, CRLV-e e selfie pra análise antes de ganhar o selo.',
+  },
+  {
+    icon: 'women',
+    tone: 'women',
+    titulo: 'Opção só mulheres',
+    texto: 'Motoristas mulheres podem abrir a carona só pra passageiras, e quem procura pode filtrar por elas.',
+  },
+  {
+    icon: 'pin',
+    titulo: 'Pontos de encontro conhecidos',
+    texto: 'A ponta na UFRJ é sempre um ponto do campus escolhido pela equipe, em vez de um endereço solto.',
+  },
+  {
+    icon: 'route',
+    titulo: 'Compartilhe sua viagem',
+    texto: 'Mande pra alguém de confiança um link com motorista, carro, placa e ponto de encontro. Ele expira 6 horas depois da carona.',
+  },
+  {
+    icon: 'live',
+    titulo: 'Acompanhar ao vivo',
+    texto: 'Durante a carona, quem tem vaga confirmada vê no mapa onde o carro está. Só a posição do motorista, e só com o app aberto.',
+  },
+  {
+    icon: 'sos',
+    tone: 'danger',
+    titulo: 'SOS na tela da carona',
+    texto: 'Abre a ligação pro 190 e registra sua localização pra equipe. É um atalho, não um serviço de emergência.',
+  },
+  {
+    icon: 'flag',
+    titulo: 'Denúncia e bloqueio',
+    texto: 'Denuncie pelo perfil, pela carona ou pelo chat; a análise sai em até 48 horas. Bloqueou, vocês não veem mais as caronas um do outro.',
+  },
+] as const;
+
+const privacidade = [
+  { icon: 'eye-off', texto: 'Sem anúncios e sem venda de dados. Nenhum recurso de segurança é pago.' },
+  { icon: 'pin', texto: 'Localização só com o app aberto, nunca em segundo plano. Fica só o último ponto, apagado quando a carona termina.' },
+  { icon: 'file', texto: 'As imagens dos documentos do motorista são apagadas depois da análise.' },
+  { icon: 'trash', texto: 'Dá pra apagar a conta pelo próprio app, quando você quiser.' },
+] as const;
+
+const portao = [
+  { rotulo: 'Nome', antes: 'Ana Beatriz M.', depois: 'Nome completo' },
+  { rotulo: 'Placa', antes: 'ABC-••34', depois: 'ABC-1234' },
+  { rotulo: 'WhatsApp', antes: 'oculto', depois: 'liberado' },
+  { rotulo: 'Chave Pix', antes: 'oculta', depois: 'liberada' },
+  { rotulo: 'Chat da carona', antes: 'fechado', depois: 'aberto' },
+];
+---
+
+<section id="seguranca" class="section section--surface">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Segurança e privacidade</p>
+      <h2>Pra todo mundo chegar bem.</h2>
+      <p class="lead lead--muted">
+        Combinados simples e as ferramentas certas à mão, na tela da carona. Nada disso é extra: faz parte do escopo do MVP<a
+          class="ref"
+          href="#fontes"
+          aria-label={'Fonte ' + fonte('spec04')}>{fonte('spec04')}</a
+        >.
+      </p>
+    </header>
+
+    <div class="safety">
+      <ul class="cards">
+        {
+          itens.map((s, i) => (
+            <li class="card reveal" style={'--d:' + (i % 2)}>
+              <span class:list={['card-ico', 'tone' in s && 'card-ico--' + s.tone]}>
+                <Icon name={s.icon} size={24} />
+              </span>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <figure class="safety-phone reveal">
+        <Phone
+          src={tela}
+          alt="Tela Segurança e emergência do app: aviso da Central de Atendimento à Mulher (180) e a lista de telefones úteis."
+          sizes="270px"
+        />
+        <figcaption class="fine">Telefones úteis, como 190, 192, 180 e a segurança do campus, ficam a um toque no app.</figcaption>
+      </figure>
+    </div>
+
+    <div class="subhead reveal">
+      <h3>O contato só abre depois do aceite.</h3>
+      <p>
+        Antes de a vaga ser confirmada, cada um vê o primeiro nome, a unidade, os selos e a nota do outro. O resto só aparece pra quem está na mesma
+        carona<a class="ref" href="#fontes" aria-label={'Fonte ' + fonte('spec04')}>{fonte('spec04')}</a>.
+      </p>
+    </div>
+    <div class="priv">
+      <div class="portao reveal">
+        <input class="portao-check sr-only" type="checkbox" id="portao" />
+        <label class="portao-switch" for="portao">
+          <span class="portao-track"><span class="portao-thumb"><Icon name="lock" size={16} class="i-lock" /><Icon name="unlock" size={16} class="i-unlock" /></span></span>
+          <span class="portao-state">
+            <span class="antes">Vaga ainda não confirmada</span>
+            <span class="depois">Vaga confirmada</span>
+          </span>
+        </label>
+        <dl class="portao-rows">
+          {
+            portao.map((r, i) => (
+              <div style={'--d:' + i}>
+                <dt>{r.rotulo}</dt>
+                <dd>
+                  <span class="antes">{r.antes}</span>
+                  <span class="depois">{r.depois}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="fine">Demonstração com dados fictícios. Marque a chave pra ver o que muda com o aceite.</p>
+      </div>
+      <ul class="priv-list">
+        {
+          privacidade.map((p, i) => (
+            <li class="reveal" style={'--d:' + i}>
+              <span class="points-ico"><Icon name={p.icon} size={22} /></span>
+              <span>{p.texto}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,245 @@
+---
+/** O problema: a ilha, o transporte e a carona combinada em grupo. Todo número vem de spec/01 (fontes no rodapé). */
+import Icon from './Icon.astro';
+import { fonte } from '../data/site';
+
+const fatos = [
+  { n: '100 a 120 mil', t: 'pessoas circulam pela Cidade Universitária num dia útil.' },
+  { n: 'Zero', t: 'linhas de trem, metrô ou barca chegam à ilha. O último trecho é sempre de ônibus.' },
+  { n: '20h', t: 'É a partir dessa hora que o serviço de ônibus fica “muito irregular”.' },
+  { n: '2 a 4,5 h', t: 'por dia no trajeto, pra quem mora fora da cidade do Rio: mais de um terço dos estudantes.' },
+];
+const dores = [
+  {
+    icon: 'chat',
+    titulo: 'Ofertas que somem',
+    texto: 'Em grupos de mensagens, pedidos e ofertas se perdem entre outras conversas, e fica difícil achar trajeto e horário compatíveis.',
+  },
+  {
+    icon: 'verified',
+    titulo: 'Quem é quem?',
+    texto: 'Nem sempre dá pra saber quem está oferecendo ou pedindo a carona, nem se a pessoa é mesmo da comunidade universitária.',
+  },
+  {
+    icon: 'users',
+    titulo: 'Vergonha de pedir',
+    texto: 'Quem acabou de entrar conhece pouca gente e pode não se sentir à vontade pra pedir carona em público.',
+  },
+] as const;
+// A cada 10 carros, 14 pessoas (1,4 por carro): seis com uma pessoa, quatro com duas.
+const carros = [1, 2, 1, 1, 2, 1, 2, 1, 1, 2];
+const aneis = [
+  { v: 53, t: 'das pessoas ouvidas já davam ou pegavam carona' },
+  { v: 81, t: 'confiariam num app restrito à comunidade UFRJ' },
+  { v: 76, t: 'queriam um ponto de encontro físico' },
+];
+// Mensagens da ilustração do grupo: barras são conversa qualquer; as legíveis são a carona que se perde.
+const mensagens = [
+  { k: 'r', w: [72, 44] },
+  { k: 'o', t: 'Ofereço carona: Tijuca → Fundão, 7h' },
+  { k: 'r', w: [58] },
+  { k: 'm', w: [66, 38] },
+  { k: 'r', w: [80, 62, 30] },
+  { k: 'r', w: [46] },
+  { k: 'p', t: 'Alguém saindo do CT às 18h?' },
+  { k: 'r', w: [70, 52] },
+  { k: 'm', w: [40] },
+  { k: 'r', w: [64, 28] },
+];
+---
+
+<section id="problema" class="section">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">O problema</p>
+      <h2>Chegar ao Fundão não devia ser a parte mais difícil do dia.</h2>
+      <p class="lead lead--muted">
+        A Cidade Universitária da UFRJ fica numa ilha da Baía de Guanabara. Só se chega pela Linha Vermelha, pela Linha Amarela, pela Av. Brasil e
+        pelos acessos da Ponte Rio–Niterói<a class="ref" href="#fontes" aria-label={'Fonte ' + fonte('spec01')}>{fonte('spec01')}</a>.
+      </p>
+    </header>
+
+    <div class="ilha">
+      <figure class="ilha-map reveal">
+        <svg viewBox="0 0 560 440" role="img" aria-labelledby="ilha-title">
+          <title id="ilha-title">Esquema da Ilha do Fundão e dos acessos por Linha Vermelha, Linha Amarela, Av. Brasil e Ponte Rio–Niterói.</title>
+          <rect class="map-water" width="560" height="440" rx="24"></rect>
+          <path class="map-land" d="M0 24 Q0 0 24 0 H250 C 264 70 236 130 250 196 C 264 262 314 300 332 352 C 340 384 332 440 332 440 H24 Q0 440 0 416 Z"></path>
+          <path class="map-land" d="M560 244 C 520 256 490 296 480 346 C 472 392 500 440 500 440 H536 Q560 440 560 416 Z"></path>
+          <path class="map-island" d="M344 96 C 366 70 418 70 438 104 C 456 136 450 190 424 214 C 398 236 354 228 336 196 C 320 166 324 120 344 96 Z"></path>
+          <text class="map-sea" x="474" y="56" text-anchor="middle">Baía de</text>
+          <text class="map-sea" x="474" y="72" text-anchor="middle">Guanabara</text>
+          <text class="map-place" x="28" y="414">Rio de Janeiro</text>
+          <text class="map-place" x="524" y="318" text-anchor="middle">Niterói</text>
+
+          <path class="map-road" d="M120 0 V160 L196 262 V440"></path>
+          <path class="map-road" d="M212 0 V182 L286 286 V440"></path>
+          <path class="map-road" d="M0 154 H384"></path>
+          <path class="map-road" d="M212 104 H356"></path>
+          <path class="map-road" d="M286 384 H494"></path>
+
+          <g class="map-cars">
+            <circle r="6"><animateMotion dur="7s" repeatCount="indefinite" path="M0 154 H384"></animateMotion></circle>
+            <circle r="6"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" path="M212 0 V104 H356"></animateMotion></circle>
+            <circle r="6"><animateMotion dur="11s" begin="-5s" repeatCount="indefinite" path="M494 384 H286 V286 L212 182 V104 H356"></animateMotion></circle>
+            <circle r="6"><animateMotion dur="10s" begin="-1s" repeatCount="indefinite" path="M196 440 V262 L120 160 V154 H384"></animateMotion></circle>
+          </g>
+
+          <g class="map-tag"><rect x="76" y="62" width="88" height="24" rx="12"></rect><text x="120" y="78.500" text-anchor="middle">Av. Brasil</text></g>
+          <g class="map-tag"><rect x="153" y="22" width="118" height="24" rx="12"></rect><text x="212" y="38.500" text-anchor="middle">Linha Vermelha</text></g>
+          <g class="map-tag"><rect x="6" y="142" width="108" height="24" rx="12"></rect><text x="60" y="158.500" text-anchor="middle">Linha Amarela</text></g>
+          <g class="map-tag"><rect x="322" y="372" width="136" height="24" rx="12"></rect><text x="390" y="388.500" text-anchor="middle">Ponte Rio–Niterói</text></g>
+
+          <g class="map-pin" transform="translate(386 150)">
+            <circle class="map-pin-pulse" r="14"></circle>
+            <circle r="9"></circle>
+          </g>
+          <text class="map-label" x="388" y="258" text-anchor="middle">Cidade Universitária</text>
+          <text class="map-sub" x="388" y="275" text-anchor="middle">Ilha do Fundão</text>
+        </svg>
+        <figcaption class="fine">Esquema ilustrativo, fora de escala.</figcaption>
+      </figure>
+
+      <ul class="fatos">
+        {
+          fatos.map((f, i) => (
+            <li class="fato reveal" style={'--d:' + i}>
+              <strong>{f.n}</strong>
+              <span>{f.t}</span>
+            </li>
+          ))
+        }
+        <li class="fine fatos-fonte">
+          Dados reunidos na especificação do projeto<a class="ref" href="#fontes" aria-label={'Fonte ' + fonte('spec01')}>{fonte('spec01')}</a>.
+        </li>
+      </ul>
+    </div>
+
+    <div class="subhead reveal">
+      <h3>A carona já existe. Falta organizar.</h3>
+      <p>
+        Hoje ela é combinada em grupos de mensagens, sem verificação, sem reputação e sem ferramenta de segurança. Foi daí que saiu a proposta do
+        grupo.
+      </p>
+    </div>
+    <div class="grupo">
+      <figure class="chatviz reveal">
+        <div class="chatviz-head">
+          <span class="chatviz-avatar"><Icon name="users" size={20} /></span>
+          <span><strong>Grupo de caronas</strong><small>muitas mensagens não lidas</small></span>
+        </div>
+        <div class="chatviz-window" aria-hidden="true">
+          <ul class="chatviz-list">
+            {
+              [...mensagens, ...mensagens].map((m) =>
+                m.t ? (
+                  <li class={'msg msg--carona' + (m.k === 'p' ? ' msg--mine' : '')}>{m.t}</li>
+                ) : (
+                  <li class={'msg' + (m.k === 'm' ? ' msg--mine' : '')}>
+                    {m.w!.map((w) => (
+                      <i style={'--w:' + w + '%'} />
+                    ))}
+                  </li>
+                ),
+              )
+            }
+          </ul>
+        </div>
+        <figcaption class="fine">Ilustração: no grupo, a oferta de carona some entre as outras conversas.</figcaption>
+      </figure>
+      <ul class="dores">
+        {
+          dores.map((d, i) => (
+            <li class="dor reveal" style={'--d:' + (i + 1)}>
+              <span class="dor-ico"><Icon name={d.icon} size={24} /></span>
+              <div>
+                <h4>{d.titulo}</h4>
+                <p>{d.texto}</p>
+              </div>
+            </li>
+          ))
+        }
+        <li class="fine">
+          Entre quem não pegava carona, as barreiras mais citadas eram não saber como achar ou oferecer (25%) e a dificuldade de combinar (24%)<a
+            class="ref"
+            href="#fontes"
+            aria-label={'Fonte ' + fonte('eneds')}>{fonte('eneds')}</a
+          >.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section banco on-brand" aria-labelledby="banco-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">A oportunidade</p>
+      <h2 id="banco-title">O banco vazio já existe.</h2>
+      <p class="lead lead--muted">
+        Cerca de 10 mil carros chegam por dia aos principais centros do Fundão, com 1,4 pessoa em cada um, em média. Falta o encontro entre quem
+        dirige e quem faz o mesmo trajeto.
+      </p>
+    </header>
+    <div class="banco-grid">
+      <div class="banco-card banco-card--carros reveal">
+        <p class="stat"><span data-count="1.4" data-decimals="1">1,4</span></p>
+        <p class="stat-label">
+          pessoa por carro, em média, nos carros que chegam aos centros do Fundão<a class="ref" href="#fontes" aria-label={'Fonte ' + fonte('eneds')}
+            >{fonte('eneds')}</a
+          >
+        </p>
+        <div class="carros" role="img" aria-label="Dez carros com quatorze pessoas: seis carros levam uma pessoa e quatro levam duas.">
+          {
+            carros.map((n, i) => (
+              <span class="carro" style={'--d:' + i}>
+                <i class="on" />
+                <i class={n > 1 ? 'on' : ''} />
+                <i />
+                <i />
+              </span>
+            ))
+          }
+        </div>
+        <p class="carros-legenda">A cada 10 carros, 14 pessoas. O resto é banco vazio.</p>
+        <dl class="mini-stats">
+          <div>
+            <dt>≈ 24%</dt>
+            <dd>das pessoas chegam de carro aos centros principais</dd>
+          </div>
+          <div>
+            <dt>≈ 10 mil</dt>
+            <dd>carros por dia, levando cerca de 14 mil pessoas</dd>
+          </div>
+          <div>
+            <dt>70%</dt>
+            <dd>das pessoas ouvidas usariam um app dedicado</dd>
+          </div>
+        </dl>
+      </div>
+      <ul class="aneis">
+        {
+          aneis.map((a, i) => (
+            <li class="banco-card anel reveal" style={'--d:' + (i + 1)}>
+              <span class="anel-fig">
+                <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <circle class="anel-trilho" cx="60" cy="60" r="50" pathLength="100" />
+                  <circle class="anel-valor" cx="60" cy="60" r="50" pathLength="100" style={'--v:' + a.v} />
+                </svg>
+                <strong class="stat stat--anel"><span data-count={a.v}>{a.v}</span>%</strong>
+              </span>
+              <span class="stat-label">
+                {a.t}
+                <a class="ref" href="#fontes" aria-label={'Fonte ' + fonte('eneds')}>{fonte('eneds')}</a>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="fine banco-nota reveal">
+      Pesquisa com 701 pessoas da comunidade UFRJ e dados do Plano Diretor, publicados em 2016 pela equipe do Caronaê. São números de 2016, ainda não
+      medidos de novo.
+    </p>
+  </div>
+</section>

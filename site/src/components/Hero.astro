@@ -1,0 +1,91 @@
+---
+/** Abertura: a proposta de valor, a tela de busca do app e o símbolo estacionado na faixa amarela. */
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import Phone from './Phone.astro';
+import tela from '../assets/telas/passageiro-1.webp';
+
+const palavras = ['Carona', 'entre', 'gente', 'da', 'UFRJ.'];
+---
+
+<header class="hero on-brand" id="topo">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-eyebrow rise" style="--i:0">Carona solidária · só pra comunidade UFRJ</p>
+      <h1 class="display hero-title">
+        {
+          palavras.map((p, i) => (
+            <>
+              <span class:list={['word', p === 'UFRJ.' && 'word--mark']} style={'--i:' + i}>
+                {p}
+              </span>{' '}
+            </>
+          ))
+        }
+      </h1>
+      <p class="lead hero-lead rise" style="--i:3">
+        Quem já vai pro campus oferece o banco vazio. Quem precisa pede a vaga e divide a gasolina e o pedágio. Ninguém lucra, e só entra quem tem
+        e-mail da UFRJ.
+      </p>
+      <div class="hero-cta rise" style="--i:4">
+        <a class="btn btn--accent" href="#como-funciona">
+          Ver como funciona
+          <Icon name="arrow" size={20} class="icon--go" />
+        </a>
+        <a class="btn btn--ghost" href="#valor">
+          <Icon name="pyramid" size={20} />
+          Análise de valor
+        </a>
+      </div>
+      <ul class="hero-facts rise" style="--i:5">
+        <li><Icon name="mail" size={20} />Só com e-mail @ufrj.br</li>
+        <li><Icon name="ceiling" size={20} />Rateio com teto</li>
+        <li><Icon name="qr" size={20} />Pix direto, fora do app</li>
+      </ul>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-route" viewBox="0 0 520 620" fill="none" aria-hidden="true" focusable="false">
+        <circle class="hero-ring" cx="270" cy="310" r="232"></circle>
+        <circle class="hero-ring" cx="270" cy="310" r="300"></circle>
+        <path class="hero-route-line" d="M18 560 C 120 560 96 430 190 410 S 400 420 430 280 S 420 96 500 60"></path>
+        <circle class="hero-route-a" cx="18" cy="560" r="9"></circle>
+        <circle class="hero-route-b" cx="500" cy="60" r="10"></circle>
+      </svg>
+      <div class="hero-phone">
+        <Phone
+          src={tela}
+          alt="Tela Buscar carona do app: ida pra UFRJ saindo da Praça Saenz Peña, com uma carona da Tijuca até o CT às 16:20, R$ 3,00 por pessoa. Dados fictícios de demonstração."
+          eager
+          sizes="(min-width: 900px) 290px, 230px"
+        />
+      </div>
+      <ul class="hero-floats">
+        <li class="float-card float-card--a" style="--i:6">
+          <span class="float-in">
+            <span class="float-ico float-ico--ok"><Icon name="verified" size={20} /></span>
+            <span><strong>Motorista verificado</strong><small>CNH-e, CRLV-e e selfie revisadas</small></span>
+          </span>
+        </li>
+        <li class="float-card float-card--b" style="--i:7">
+          <span class="float-in">
+            <span class="float-ico"><Icon name="lock" size={20} /></span>
+            <span><strong>Contato só depois do aceite</strong><small>Placa, WhatsApp e chave Pix</small></span>
+          </span>
+        </li>
+        <li class="float-card float-card--c" style="--i:8">
+          <span class="float-in">
+            <span class="float-ico float-ico--women"><Icon name="women" size={20} /></span>
+            <span><strong>Opção só mulheres</strong><small>Pra oferecer e pra buscar</small></span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="hero-road" aria-hidden="true">
+    <div class="wrap hero-road-in">
+      <span class="hero-mascot"><Brand kind="symbol" id="hero-mascot" /></span>
+    </div>
+  </div>
+</header>

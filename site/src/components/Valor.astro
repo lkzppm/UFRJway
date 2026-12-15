@@ -1,0 +1,199 @@
+---
+/**
+ * Análise de valor pelas pirâmides da Bain: B2C (Passageiro e Motorista) e B2B (cliente institucional,
+ * hipótese). A pirâmide mostra todos os elementos de cada nível; os analisados levam à justificativa,
+ * que também fica escrita ao lado (ou abaixo), então nada depende de JS.
+ */
+import Icon from './Icon.astro';
+import { PIRAMIDES, QUEM, conteudo } from '../data/valor';
+import { SPEC } from '../data/site';
+
+const leitura = conteudo.leitura.replace(/^A leitura geral:\s*/, '');
+const leituraTexto = leitura.charAt(0).toUpperCase() + leitura.slice(1);
+---
+
+<section id="valor" class="section section--surface">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Análise de valor</p>
+      <h2>O que o UFRJway entrega, elemento por elemento.</h2>
+      <p class="lead lead--muted">
+        Usamos as duas pirâmides de valor da Bain &amp; Company: a B2C, com 30 elementos em quatro níveis, e a B2B, com 40 em cinco. Pra cada elemento
+        escolhido, apontamos a funcionalidade do MVP que o entrega. Elemento sem funcionalidade correspondente não entrou.
+      </p>
+    </header>
+
+    <ul class="legend reveal" aria-label="Legenda da pirâmide">
+      <li>
+        <span class="el el--on"><Icon name="check" size={14} />Entregamos</span>
+        <span>com a funcionalidade que entrega</span>
+      </li>
+      <li>
+        <span class="el el--no"><Icon name="ban" size={14} />Não entregamos</span>
+        <span>por decisão de projeto</span>
+      </li>
+      <li>
+        <span class="el el--off">Fora da análise</span>
+        <span>existe na pirâmide, mas não afirmamos</span>
+      </li>
+      <li>
+        <span class="el-hyp">hipótese</span>
+        <span>ainda não medido com usuários</span>
+      </li>
+    </ul>
+
+    <div class="tabs vz reveal">
+      {PIRAMIDES.map((p, i) => <input class="seg-radio" type="radio" name="vz" id={'vz-' + p.id} checked={i === 0} data-vz={p.id} />)}
+      <div class="seg vz-seg" style={'--count:' + PIRAMIDES.length}>
+        {
+          PIRAMIDES.map((p) => (
+            <label for={'vz-' + p.id}>
+              {p.rotulo}
+              <small>{p.id === 'b2b' ? 'B2B · hipótese' : 'B2C'}</small>
+            </label>
+          ))
+        }
+      </div>
+
+      <div class="tab-panels">
+        {
+          PIRAMIDES.map((p) => (
+            <div class="tab-panel vz-panel">
+              {p.id === 'b2b' ? (
+                <div class="vz-intro">
+                  <div class="callout">
+                    <Icon name="info" size={22} />
+                    <p class="prose" set:html={conteudo.b2b.aviso} />
+                  </div>
+                  <div class="vz-clientes">
+                    <h3>Quem seria o cliente B2B</h3>
+                    <ul>
+                      {conteudo.b2b.clientes.map((c) => <li class="prose" set:html={c} />)}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <p class="vz-quem prose">
+                  <strong>Quem é.</strong> <Fragment set:html={QUEM[p.id as 'passageiro' | 'motorista'].replace(/^./, (c) => c.toUpperCase())} />
+                </p>
+              )}
+
+              <div class="vz-grid">
+                <div class="vz-map" data-viz>
+                  <div class="pyr" style={'--n:' + p.niveis.length} role="group" aria-label={'Pirâmide de valor ' + p.tipo + ', ' + p.rotulo}>
+                    <span class="pyr-cap" aria-hidden="true" />
+                    {p.niveis.map((n, i) => (
+                      <div class="tier" style={'--k:' + (p.niveis.length - 1 - i)} data-k={p.niveis.length - 1 - i} data-top={i === 0 ? '' : undefined}>
+                        <p class="tier-name">
+                          {n.nome}
+                          <span class="tier-count">
+                            {n.entregues} de {n.elementos.length}
+                          </span>
+                        </p>
+                        <ul class="els">
+                          {n.elementos.map((x) => (
+                            <li>
+                              {x.estado === 'off' ? (
+                                <span class="el el--off">
+                                  {x.pt}
+                                  <span class="sr-only"> (fora da análise)</span>
+                                </span>
+                              ) : (
+                                <a class={'el el--' + x.estado} href={'#' + x.id} data-el={x.id}>
+                                  <Icon name={x.estado === 'on' ? 'check' : 'ban'} size={14} />
+                                  {x.pt}
+                                  {x.hipotese && <span class="el-hyp">hipótese</span>}
+                                  <span class="sr-only">{x.estado === 'on' ? ' (entregamos; ver o porquê)' : ' (não entregamos; ver o porquê)'}</span>
+                                </a>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <p class="fine pyr-note">
+                    <strong>
+                      {p.entregues} de {p.total}
+                    </strong>{' '}
+                    elementos entregues e {p.nao.length} deixados de fora por decisão. Toque num elemento destacado pra ver o porquê.
+                  </p>
+                </div>
+
+                <div class="vz-whys">
+                  {[...p.niveis]
+                    .reverse()
+                    .filter((n) => n.entregues > 0)
+                    .map((n) => (
+                      <section class="why-group" aria-label={n.nome}>
+                        <h3 class="why-level" data-k={p.niveis.length - 1 - p.niveis.indexOf(n)} data-top={p.niveis.indexOf(n) === 0 ? '' : undefined}>
+                          <span class="why-swatch" aria-hidden="true" />
+                          {n.nome}
+                          <small lang="en">{n.en}</small>
+                        </h3>
+                        {n.elementos
+                          .filter((x) => x.estado === 'on')
+                          .map((x) => (
+                            <article class="why" id={x.id}>
+                              <h4>
+                                {x.pt}
+                                <span class="why-en" lang="en">
+                                  {x.en}
+                                </span>
+                                {x.hipotese && <span class="tag">Hipótese</span>}
+                              </h4>
+                              <p class="prose" set:html={x.why} />
+                              <p class="why-feat">
+                                <span class="why-label">{p.tipo === 'B2B' ? 'Como o UFRJway entrega' : 'No produto'}</span>
+                                <span class="prose" set:html={x.feat} />
+                              </p>
+                            </article>
+                          ))}
+                      </section>
+                    ))}
+                  <section class="why-group" aria-label="Elementos que não entregamos">
+                    <h3 class="why-level why-level--no">
+                      <span class="why-swatch" aria-hidden="true" />
+                      Não entregamos, por decisão
+                    </h3>
+                    {p.nao.map((x) => (
+                      <article class="why why--no" id={x.id}>
+                        <h4>
+                          {x.pt}
+                          <span class="why-en" lang="en">
+                            {x.en}
+                          </span>
+                        </h4>
+                        <p class="prose" set:html={x.why} />
+                      </article>
+                    ))}
+                    {p.id === 'b2b' && <p class="fine prose" set:html={conteudo.b2b.outra} />}
+                  </section>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <aside class="leitura on-brand reveal" aria-labelledby="leitura-title">
+      <span class="leitura-ico" aria-hidden="true"><Icon name="pyramid" size={28} /></span>
+      <div>
+        <h3 id="leitura-title">Leitura geral</h3>
+        <p class="prose" set:html={leituraTexto} />
+        <p class="leitura-links">
+          <a class="link" href={conteudo.fonte}>Ler a análise completa no repositório</a>
+          <a class="link" href={SPEC.produto}>Funcionalidades citadas (spec/04)</a>
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="sheet" data-sheet aria-label="Justificativa do elemento">
+    <div class="sheet-body" data-sheet-body></div>
+    <form method="dialog">
+      <button class="btn btn--primary btn--sm" type="submit">Fechar</button>
+    </form>
+  </dialog>
+</section>

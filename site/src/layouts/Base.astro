@@ -1,0 +1,65 @@
+---
+/** Casca do documento: idioma, metadados, fontes locais, tema (claro/escuro) e o script de enfeite. */
+import '../styles/base.css';
+import '../styles/sections.css';
+import '../styles/valor.css';
+import display from '../assets/fonts/montserrat-black-italic.woff2?url';
+import sans400 from '../assets/fonts/plus-jakarta-sans-400.woff2?url';
+import sans800 from '../assets/fonts/plus-jakarta-sans-800.woff2?url';
+import { PAGE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const og = PAGE + 'og.jpg';
+// Antes da primeira pintura: marca que há JS e aplica o tema escolhido (guardado só neste navegador).
+// Se o script principal não carregar, a marca sai e o conteúdo com entrada animada volta a aparecer.
+const boot =
+  "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('ufrjway-tema');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}setTimeout(function(){if(!window.__ufrjway)d.classList.remove('js')},4000)})()";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={PAGE} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#003366" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="author" content="Grupo P: Julio Cesar Menescal, Eduardo Martins e Lucas Pereira Pacheco de Medeiros" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="UFRJway" />
+    <meta property="og:url" content={PAGE} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="O símbolo do UFRJway, um capacete sobre duas rodas, ao lado do texto: Carona entre gente da UFRJ." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={base + '/favicon.svg'} type="image/svg+xml" />
+    <link rel="icon" href={base + '/favicon.png'} type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href={base + '/apple-touch-icon.png'} />
+
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans800} as="font" type="font/woff2" crossorigin />
+    <script is:inline set:html={boot} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

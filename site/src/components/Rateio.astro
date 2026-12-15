@@ -1,0 +1,107 @@
+---
+/** A contribuição: custo real dividido por quem está no carro (spec/05 §3). Sem valores: a conta é a regra, não um preço. */
+import Icon from './Icon.astro';
+import { fonte } from '../data/site';
+
+const pontos = [
+  {
+    icon: 'ceiling',
+    titulo: 'Com teto',
+    texto: 'O app soma combustível e pedágios e divide entre quem vai no carro. O motorista sempre paga a parte dele e não consegue pedir acima do teto.',
+  },
+  {
+    icon: 'qr',
+    titulo: 'Pix direto pro motorista',
+    texto: 'O app gera um Pix copia e cola com o valor. O dinheiro sai da conta do passageiro e cai na do motorista, fora do app.',
+  },
+  {
+    icon: 'gift',
+    titulo: 'Grátis também vale',
+    texto: 'Quem dirige pode baixar a contribuição até zero e oferecer a carona de graça.',
+  },
+  {
+    icon: 'receipt',
+    titulo: 'A conta fica à mostra',
+    texto: 'Cada carona tem o “Ver a conta” e um comprovante de rateio: distância, combustível, pedágios e quantas pessoas dividem.',
+  },
+] as const;
+const lugares = [1, 2, 3, 4];
+---
+
+<section id="contribuicao" class="section">
+  <div class="wrap rateio">
+    <div class="rateio-copy">
+      <header class="section-head reveal">
+        <p class="eyebrow">Contribuição</p>
+        <h2>Divide o custo. Ninguém lucra.</h2>
+        <p class="lead lead--muted">
+          Quem dirige já ia fazer o trajeto. A contribuição só ajuda com a gasolina e o pedágio, tem um teto que o app calcula e nunca passa pelo
+          UFRJway<a class="ref" href="#fontes" aria-label={'Fonte ' + fonte('spec05')}>{fonte('spec05')}</a>.
+        </p>
+      </header>
+      <ul class="points">
+        {
+          pontos.map((p, i) => (
+            <li class="reveal" style={'--d:' + i}>
+              <span class="points-ico"><Icon name={p.icon} size={24} /></span>
+              <span>
+                <strong>{p.titulo}</strong>
+                <span>{p.texto}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="conta-wrap reveal">
+    <div class="conta tabs" role="group" aria-labelledby="conta-title">
+      <p class="conta-kicker"><Icon name="receipt" size={18} />Comprovante de rateio</p>
+      <h3 id="conta-title">Como a conta é feita</h3>
+      <p class="conta-q" id="conta-q">Quantos passageiros vão com o motorista?</p>
+      {lugares.map((n) => <input class="seg-radio" type="radio" name="conta" id={'conta-' + n} checked={n === 3} aria-describedby="conta-q" />)}
+      <div class="seg conta-seg" style="--count:4">
+        {
+          lugares.map((n) => (
+            <label for={'conta-' + n}>
+              {n}
+              <span class="sr-only">{n === 1 ? ' passageiro' : ' passageiros'}</span>
+            </label>
+          ))
+        }
+      </div>
+
+      <div class="split" aria-hidden="true">
+        <span class="split-part split-part--driver"><Icon name="car" size={18} /></span>
+        {lugares.map(() => <span class="split-part"><Icon name="users" size={18} /></span>)}
+      </div>
+      <p class="conta-result">
+        Custo da viagem <span class="conta-div">÷ {lugares.map((n) => <b class="conta-n">{n + 1}</b>)}</span> pessoas no carro
+      </p>
+
+      <dl class="conta-rows">
+        <div>
+          <dt><Icon name="fuel" size={18} />Combustível</dt>
+          <dd>distância ÷ consumo × preço do litro</dd>
+        </div>
+        <div>
+          <dt><Icon name="toll" size={18} />Pedágios</dt>
+          <dd>os do trajeto</dd>
+        </div>
+        <div class="conta-total">
+          <dt>Custo da viagem</dt>
+          <dd>combustível + pedágios</dd>
+        </div>
+        <div class="conta-total">
+          <dt>Parte de cada um</dt>
+          <dd>custo ÷ motorista e passageiros</dd>
+        </div>
+      </dl>
+      <p class="fine">
+        O motorista, em azul, sempre paga a parte dele. Ninguém paga mais que a própria parte, e ela diminui quando entra mais gente. O preço do
+        litro vem da média da ANP, atualizada todo mês.
+      </p>
+    </div>
+    </div>
+  </div>
+</section>
